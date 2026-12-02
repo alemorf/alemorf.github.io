@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <link href="../style.css" rel="stylesheet" type="text/css">
@@ -5,7 +6,7 @@
 <style>
 .right_info {
     float: right;
-    background: #27b3b2;
+    background: #0072c6;
     color: #FFF;
     padding: 4px;
     margin-left: 24px;
@@ -71,22 +72,32 @@ if (!descr_file) {
 }
 StartPage(descr_file.name);
 
-</script>
-<script>
+const content = document.createDocumentFragment();
+
 const right_html = descr_file.params.split("\n").join("</td></tr><tr><td>")
                                     .split("\t").join("</td><td>");
 
 if (right_html != "") {
-    document.write('<table class="right_info"><tr><td>' 
-                 + right_html
-                 + '</td></tr></table>');
+    const table = document.createElement("table");
+    table.className = "right_info";
+    table.innerHTML = "<tr><td>" + right_html + "</td></tr>";
+    content.appendChild(table);
 }
 
-function MakeArticles() {
+function MakeArticles(container) {
     if (comp.synced && comp.synced.length != 0) {
-        document.write('<div class="h2">Статьи</div>');
-        for(let i in comp.synced) {
-            document.write('<a class="link" href="' + i + '">' + comp.synced[i] + '</a><br>');
+        const h2 = document.createElement("div");
+        h2.className = "h2";
+        h2.textContent = "Статьи";
+        container.appendChild(h2);
+
+        for (let i in comp.synced) {
+            const a = document.createElement("a");
+            a.className = "link";
+            a.href = i;
+            a.textContent = comp.synced[i];
+            container.appendChild(a);
+            container.appendChild(document.createElement("br"));
         }
     }
 }
@@ -96,33 +107,46 @@ const main_html = descr_file.body.split("\n***").join('</p><div class="h2">')
                                  .split("\n*").join('</p><p class="ul">')
                                  .split("\n\n").join("</p><p>");
 
-document.write('<p>' + main_html + '</p>');
+const bodyWrapper = document.createElement("div");
+bodyWrapper.innerHTML = "<p>" + main_html + "</p>";
+content.appendChild(bodyWrapper);
 
-MakeArticles();
+MakeArticles(content);
 
 /* Photos */
 
-function ShowPhotos() {
+function ShowPhotos(container) {
+    if (!comp.items["photo"] || !comp.items["photo"].items) return;
     let photos = [];
-    for(const i in comp.items["photo"].items) {
-       photos.push(i);
+    for (const i in comp.items["photo"].items) {
+        photos.push(i);
     }
-    photos.sort(function(a,b) {
+    photos.sort(function(a, b) {
         const x = a.split(".")[0] * 1;
         const y = b.split(".")[0] * 1;
         return (x < y) ? -1 : ((x > y) ? 1 : 0);
     });
     if (photos.length > 0) {
-        document.write('<div class="h2">Фотографии</div>');
-        for(const i in photos) {
+        const h2 = document.createElement("div");
+        h2.className = "h2";
+        h2.textContent = "Фотографии";
+        container.appendChild(h2);
+
+        for (const i in photos) {
             const u = photos[i];
-            const y = arg + '/photo/' + u;
-            document.write('<div onclick="document.location=\'photo.html?path=' + arg + '&n=' + u + '\'" class="border" style="width:300px;height:200px;background:url(' + y + ') center center no-repeat"></div>');
+            const y = arg + "/photo/" + u;
+            const div = document.createElement("div");
+            div.className = "border";
+            div.style.cssText = "width:300px;height:200px;background:url(" + y + ") center center no-repeat";
+            div.onclick = function() {
+                document.location = "photo.html?path=" + arg + "&n=" + u;
+            };
+            container.appendChild(div);
         }
     }
 }
 
-ShowPhotos();
+ShowPhotos(content);
 
 /* Materials */
 
@@ -136,7 +160,7 @@ function MakeMaterials(parent, level, folder, path) {
         "english.txt": {},
     };
     let sorted = [];
-    for(const i in folder.items) {
+    for (const i in folder.items) {
         if ((level > 0) || (!hide_top_file[i] && !i.match(/.html$/))) {
             sorted.push(i);
         }
@@ -162,7 +186,7 @@ function MakeMaterials(parent, level, folder, path) {
             return r;
         return ai.localeCompare(bi, "ru");
     });
-    for(const i in sorted) {
+    for (const i in sorted) {
         const id = sorted[i];
         let file = folder.items[id];
         if (file.dir) {
@@ -197,11 +221,12 @@ function MakeMaterials(parent, level, folder, path) {
     }
 }
 
-document.write('<div id="materials"></div>');
-MakeMaterials(document.getElementById("materials"), 0, comp, arg);
+const materialsDiv = document.createElement("div");
+materialsDiv.id = "materials";
+content.appendChild(materialsDiv);
+MakeMaterials(materialsDiv, 0, comp, arg);
 
+document._main.appendChild(content);
 </script>
 </body>
 </html>
-
-    

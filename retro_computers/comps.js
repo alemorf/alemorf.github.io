@@ -534,6 +534,12 @@ body:"Ассистент 86 128 это IBM PC-совместимый совет�
 "software":{
 dir:1,
 items:{
+"basic":{
+dir:1,
+items:{
+"sokoban.bas":{},
+},
+},
 "fdc_drivers":{
 dir:1,
 items:{
@@ -555,6 +561,19 @@ name: "Драйвер дисковода и дополнительного ОЗ�
 "vd2.sys":{
 name: "Драйвер дисковода и дополнительного ОЗУ компьютера Ассистент 86 128",
 },
+},
+},
+"assistent_60_hz":{
+dir:1,
+items:{
+"ASSIST60.ASM":{},
+"ASSIST60.COM":{},
+},
+},
+"works":{
+dir:1,
+items:{
+"works_cga_rus.7z":{},
 },
 },
 "tapes":{
@@ -9837,7 +9856,7 @@ items:{
 "english.txt":{
 name:"Alfa-BK",
 params:"Year\x09≤1990\x0ARAM\x0932 kB\x0AROM\x092 kB\x0ACPU\x09i8080 1.7 MHz\x0AText\x0964x25x2\x0AGraph\x09128x62x2\x0AGroup\x09Radio 86RK",
-body:"Alfa-BK is a Radio 86RK computer with 32 kB of RAM in a 3 mm thick steel case.\x0AOne case weighs 5 kg. This computer uses a simple keyboard. A couple of layers\x0Aof film are glued onto a sheet of textolite. The user presses the film against\x0Athe textolite with his finger and closes the contact. After 25 years, the\x0Akeyboard works clearly.\x0A\x0A\x0A",},
+body:"The Alfa-BK is a Radio-86RK clone featuring 32 KB of RAM inside a heavy-duty\x0A3 mm steel case—the case alone weighs 5 kg. It uses an ultra-simple membrane\x0Akeyboard made of a couple of film layers glued directly onto a PCB; pressing\x0Athe film down against the board closes the contact. Even 25 years later,\x0Athe keyboard works flawlessly.\x0A",},
 "photo":{
 dir:1,
 items:{
@@ -9854,7 +9873,7 @@ items:{
 "russian.txt":{
 name:"Альфа-БК",
 params:"Год\x09≤1990\x0AОЗУ\x0932 кБ\x0AПЗУ\x092 кБ\x0AПроц\x09К580ВМ80А 1.7 MГц\x0AТекст\x0964x25x2\x0AГрафика\x09128x62x2\x0AГруппа\x09Радио 86РК",
-body:"Альфа БК это компьютер Радио 86РК с 32 Кб ОЗУ в стальном корпусе толщиной 3 мм.\x0AОдин корпус весит 5 кг. В этом компьютере использована простейшая клавиатура.\x0AНа лист текстолита наклеено пару слоев пленки. Пользователь прижимает пальцем\x0Aпленку к текстолиту и замыкает контакт. Спустя 25 лет клавиатура работает четко.\x0A",},
+body:"«Альфа-БК» — это компьютер «Радио-86РК» с 32 КБ ОЗУ в стальном корпусе толщиной\x0A3 мм. Один корпус весит 5 кг. В этом компьютере использована простейшая\x0Aклавиатура: на лист текстолита наклеена пара слоёв плёнки. Пользователь\x0Aприжимает пальцем плёнку к текстолиту и замыкает контакт. Даже спустя 35 лет\x0Aклавиатура работает чётко.\x0A",},
 "firmware":{
 dir:1,
 items:{
@@ -10947,7 +10966,7 @@ items:{
 "english.txt":{
 name:"Gamma",
 params:"Year\x09≤1991\x0ARAM\x0948 kB\x0AROM\x0916 kB\x0ACPU\x09Z80 3.5 MHz\x0AGraph\x09256x192x15\x0AIn ROM\x09Basic\x0AGroup\x09ZX Spectrum 48",
-body:"TODO\x0A",},
+body:"\x22Gamma,\x22 \x22Gamma Gaming Complex,\x22 or \x22Processor\x22 is a Soviet ZX Spectrum\x0A48-compatible computer. It was produced at the \x22Processor\x22 factory in Voronezh.\x0AThe manufacturing date indicated on my computer is 1991.\x0A\x0AThe computer's ROM differs from the original ZX Spectrum 48. In the character\x0Agenerator, lowercase English letters are replaced by uppercase Russian letters,\x0Aand Sinclair BASIC messages are translated into Russian. Because of this, some\x0Aprograms and games look very strange.\x0A\x0AOn the rear panel of the case, there are six DIN ports for connecting a TV, a\x0Amonitor, a joystick, an external power supply, a tape input, and a tape output.\x0AInside the case, there are two boards: a keyboard board (53PK16-2red2) and a\x0Asystem board (B28). At least three revisions of the latter existed.\x0A\x0AIn the early 90s, the entire country was flooded with similar simple,\x0Alow-quality, and inexpensive computers. People did not have the money for more\x0Amodern computers.\x0A",},
 "photo":{
 dir:1,
 items:{
@@ -10972,7 +10991,7 @@ items:{
 "russian.txt":{
 name:"Гамма",
 params:"Год\x09≤1991\x0AОЗУ\x0948 кБ\x0AПЗУ\x0916 кБ\x0AПроц\x09Z80 3.5 Мгц\x0AГрафика\x09256x192x15\x0AВ ПЗУ\x09Бейсик\x0AГруппа\x09ZX Spectrum 48",
-body:"\x22Гамма\x22, \x22Комплекс игровой Гамма\x22 или \x22Процессор\x22 это советский ZX Spectrum 48\x0Aсовместимый компьютер. Он производился на заводе \x22Процессор\x22 в г. Воронеж. На\x0Aмоем компьютере указана дата производства 1991 год.\x0A\x0AПЗУ компьютера отличается от оригинального ZX Spectrum 48. В знакогенераторе\x0Aстрочные английские буквы заменены заглавными русскими. Переведены на русский\x0Aязык сообщения Sinclair BASIC. Из-за этого некотоыре программы, игры выглядят\x0Aочень странно.\x0A\x0AНа задней стенке корпуса компьютера располагаются шесть DIN-разъёмов для\x0Aподключения: телевизора, монитора, джойстика, внешнего блока питания, входа с\x0Aмагнитофона и выход на магнитофон. Внутри корпуса находятся две платы:\x0Aклавиатурная (53ПК16-2ред2) и системная (Б28). Последних существовало как\x0Aминимум три редакции.\x0A\x0AПодобными простенькими, некачественными и дешевыми компьютерами в начале 90-х\x0Aбыла завалена вся страна. В народа не было денег на более соверменные\x0Aкомпьютеры.\x0A\x0A",},
+body:"«Гамма», «Комплекс игровой \x22Гамма\x22» или «Процессор» — это советский ZX Spectrum\x0A48-совместимый компьютер. Он производился на заводе «Процессор» в Воронеже. На\x0Aмоём компьютере указана дата производства: 1991 год.\x0A\x0AПЗУ компьютера отличается от оригинального ZX Spectrum 48. В знакогенераторе\x0Aстрочные английские буквы заменены заглавными русскими, а сообщения Sinclair\x0ABASIC переведены на русский язык. Из-за этого некоторые программы и игры\x0Aвыглядят очень странно.\x0A\x0AНа задней стенке корпуса располагаются шесть DIN-разъёмов для подключения\x0Aтелевизора, монитора, джойстика, внешнего блока питания, а также входа и\x0Aвыхода магнитофона. Внутри корпуса находятся две платы: клавиатурная\x0A(53ПК16-2ред2) и системная (Б28). Последних существовало как минимум три\x0Aредакции.\x0A\x0AПодобными простенькими, некачественными и дешёвыми компьютерами в начале\x0A90-х была завалена вся страна — у народа не было денег на более современные\x0Aмашины.\x0A",},
 "doc":{
 dir:1,
 items:{
@@ -12796,13 +12815,18 @@ items:{
 "sources":{
 dir:1,
 items:{
+"i1080.b.bin":{},
 "asm80":{},
+"i1080.c.bin":{},
 "i1080.h":{},
 "Makefile":{},
 "i1080_internal.h":{},
 "i1080.c":{},
 "cmm.h":{},
+"i1080.a.bin":{},
+"dump.bin":{},
 "i1080b.c":{},
+"dump.asm":{},
 },
 },
 "russian.txt":{
@@ -18629,6 +18653,7 @@ items:{
 "Микро_80_Контроллер_дисковода_порт_RS232_звуковой_синтезатор_перывания.pdf":{},
 "Микро_80_Блок_питания_2.dsn":{},
 "Микро_80_Блок_питания.pdf":{},
+"Микро_80_Контроллер_дисковода_порт_RS232_звуковой_синтезатор_перывания_.pdf":{},
 },
 },
 "doc":{
@@ -19268,6 +19293,7 @@ items:{
 "reversi.rku":{},
 "tapper.rku":{},
 "klad.rku":{},
+"a.hex":{},
 "rikoshet.rku":{},
 "circus.rku":{},
 },

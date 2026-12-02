@@ -1,24 +1,13 @@
-/* Stretch document to page height */
-html, body {
+html {
     height: 100%;
 }
 body {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+    min-height: 100%;
     overflow-y: scroll;
-}
-/* Background and top object parameters  */
-body {
-    background: #FFF url(background.png);
-    background-position: 50% 50%;
-    background-attachment: fixed;
+    background: #FFF url(background.png) 50% 50% fixed;
     margin: 0;
-    padding: 0;    
-}
-/* Default Font */
-body {
-    font-family: Arial, Helvetica, sans-serif;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;    
 }
 a, td, th {
     font-family: inherit;
@@ -26,32 +15,24 @@ a, td, th {
     text-decoration: inherit;
     color: inherit;
 }
-/* Link */
 a:hover {
     text-decoration: underline;
 }
-/* Next internal objects in <body> */
 #main {
-    text-align: center;
-    min-height: 100%;
+    min-height: 100vh;
 }
-#main > div {    
-    display: inline-block;
-    max-width: 1280px;
-    min-height: 100%;
-    box-shadow: 0pt 0pt 10pt rgba(0, 0, 0, 0.5);
-    text-align: left;    
+#main > div {
+    width: 100%;
+    max-width: 1310px;
+    min-height: 100vh;
+    margin: 0 auto;
+    box-shadow: 0 0 10pt rgba(0, 0, 0, 0.5);
     background: white;
     padding-left: 16pt;
     padding-right: 16pt;
+    padding-bottom: 24pt;
+    box-sizing: border-box;
 }
-/* Object used to stretching <main> to the maximal width */
-.main_full {
-    display: inline-block;
-    width: 16px;
-    height: 1px;
-}
-/* Rounded frame */
 .border {
     display: inline-block;
     text-align: center;
@@ -62,35 +43,35 @@ a:hover {
     background: #EEE;
     overflow: hidden;
 }
+
 .border > div {
-    display: inline-table-cell;
+    display: block;
     margin-bottom: 4pt;
     border-radius: 8px;
 }
-/* Header */
-.h1, .h2, h2  {
-    display: block;
-    font-size: 22pt;
+/* Headers */
+.h1, .h2, h2 {
+    font-size: 18pt;
     font-weight: normal;
     margin-left: -16pt;
     margin-right: -16pt;
-    color: white;
     margin-bottom: 16pt;
-    background: #27b3b2;
-    padding-left: 12pt;
-    padding-right: 12pt;
-    padding-top: 5pt;
-    padding-bottom: 5pt;
+    color: white;
+    background: #0072c6;
+    padding: 5pt 12pt;
     clear: both;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;    
 }
 .h2, h2 {
     margin-top: 16pt;
-}/* Paragraph */
+}
 p {
     line-height: 1.5em;
     text-indent: 20pt;
 }
-/* List with dots, it is used for modify <p>  */
 .ul {
     margin-bottom: 0px;
     margin-top: 0px;
@@ -98,5 +79,18 @@ p {
 }
 .ul:before {
     content: "• ";
+}
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10pt;
+    line-height: 1;
+    background: transparent url(link.png) 6px center no-repeat;
+    padding: 2px 0px 0 36px;
+    height: 30px;
+    box-sizing: border-box;
+}
+.h1 > .social-link:not(.social-link ~ .social-link) {
+    margin-left: auto;
 }
 

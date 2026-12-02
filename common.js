@@ -1,109 +1,91 @@
 (function() {
+    document._title_start = "Алексей Морозов ‣ ";
 
-// Set icon
-let link = document.createElement('link');
-link.rel = 'icon';
-link.href = 'https://alemorf.github.io/favicon.svg';
-link.type = 'image/svg+xml';
-document.getElementsByTagName('head')[0].appendChild(link);
+    const scriptEl = document.currentScript || document.querySelector('script[src*="common.js"]');
+    document._root_path = scriptEl ? new URL('.', scriptEl.src).href : '/';
 
-// Title
-document._title_start = "Aleksey Morozov ‣ ";
-
-// Arguments
-const url = document.URL;
-let queryString = url ? url.split('?')[1] : window.location.search.slice(1);
-let obj = {};
-if (queryString) {
-    queryString = queryString.split('#')[0];
-    let arr = queryString.split('&');
-    for (let i = 0; i < arr.length; i++) {
-        let a = arr[i].split('=');
-        let paramNum = undefined;
-        let paramName = a[0].replace(/\[\d*\]/, function(v) {
-            paramNum = v.slice(1, -1);
-            return '';
-        });
-        let paramValue = typeof (a[1]) === 'undefined' ? true : a[1];
-        paramName = paramName;
-        paramValue = decodeURIComponent(paramValue);
-        if (obj[paramName]) {
-            if (typeof obj[paramName] === 'string') {
-                obj[paramName] = [ obj[paramName] ];
+    const params = new URLSearchParams(window.location.search);
+    const args = {};
+    for (const [key, value] of params.entries()) {
+        if (key in args) {
+            if (!Array.isArray(args[key])) {
+                args[key] = [args[key]];
             }
-            if (typeof paramNum === 'undefined') {
-                obj[paramName].push(paramValue);
-            } else {
-                obj[paramName][paramNum] = paramValue;
-            }
+            args[key].push(value);
         } else {
-            obj[paramName] = paramValue;
-        }
-    }
-}
-
-window._args = obj;
-window._en = false;
-
-function MakeLanguageSwitchUrl() {
-    let url = document.URL;
-
-    /* Remove "language=english" from URL */
-    let args_pos = url.indexOf("?");
-    if (args_pos >= 0) {
-        let lang_pos = args_pos + 1;
-        for (;;) {
-            const text = "language=english";
-            lang_pos = url.indexOf(text, lang_pos);
-            if (lang_pos < 0) {
-                break;
-            }
-            const start = url.substr(lang_pos - 1, 1);
-            if ((start == "?") || (start == "&")) {
-                if (url.length == lang_pos + text.length) {
-                    url = url.substr(0, lang_pos - 1);
-                    break;
-                }
-                if (url.substr(lang_pos + text.length, 1) == "&") {
-                    url = url.substr(0, lang_pos) + url.substr(lang_pos + text.length + 1);
-                    break;
-                }
-            }
-            lang_pos++;
+            args[key] = value;
         }
     }
 
-    /* Add "language=english" */
-    if (!window._en) {
-        url += (args_pos >= 0 ? "&" : "?") + "language=english";
-    }
+    window._args = args;
+    window._en = args.language === "english";
 
-    return url;
-}
-
+    window.MakeLanguageSwitchUrl = function() {
+        const url = new URL(window.location.href);
+        if (window._en) {
+            url.searchParams.delete("language");
+        } else {
+            url.searchParams.set("language", "english");
+        }
+        return url.toString();
+    };
 })();
+
+function ShowEmail() {
+    const email = window.atob("YWxla3NleS5mLm1vcm96b3ZAeWFuZGV4LnJ1");
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(email);
+        alert("Скопировано в буфер обмена\n\n" + email);
+    } else {
+        alert(email);
+    }
+}
 
 function StartPage(title) {
     document.title = document._title_start + title;
+    
+    const a = document.createElement('div');
+    a.id = "main";
+    const b = document.createElement('div');
+    const c = document.createElement('div');
+    c.className = 'h1';
 
-    function DuplicateString(string, deep) {
-        if (deep < 1) {
-            return "";
+    const homeLink = document.createElement('a');
+    homeLink.href = document._root_path + 'index.html';
+    homeLink.textContent = 'Алексей Морозов';
+
+    c.append(homeLink, ' ‣ ' + title);
+
+    b.appendChild(c);
+    a.appendChild(b);
+    document.body.appendChild(a);    
+    document._main = b;
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        while (a.nextSibling) {
+            const node = a.nextSibling;
+            if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE') {
+                a.parentNode.insertBefore(node, a);
+            } else {
+                b.appendChild(node);
+            }
         }
-        if (deep < 2) {
-            return string;
-        }
-        const left = Math.trunc(deep / 2);
-        return DuplicateString(string, left) +
-               DuplicateString(string, deep - left);
+    });
+
+    const socials = [
+        { name: 'YOUTUBE', url: 'https://youtube.com' },
+        { name: 'RUTUBE', url: 'https://rutube.ru' },
+        { name: 'GITHUB', url: 'https://github.com' },
+        { name: 'EMAIL', url: 'javascript:ShowEmail()' },
+    ];
+
+    for (const item of socials) {
+        const s = document.createElement('a');
+        s.className = 'social-link';
+        s.href = item.url;
+        s.textContent = item.name;
+        if (!item.url.startsWith('javascript:'))
+            s.target = '_blank';
+        c.appendChild(s);
     }
-
-    document.write('<div id="main"><div>');
-
-    const main_full_width_px = 16;
-    const main_width_px = 1280;
-    const hack = DuplicateString('<span class="main_full"></span>',
-                                 main_width_px / main_full_width_px);
-
-    document.write('<div class="h1">' + title + hack + '</div>');
 }
