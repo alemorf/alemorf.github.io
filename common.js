@@ -73,9 +73,9 @@ function StartPage(title) {
     });
 
     const socials = [
-        { name: 'YOUTUBE', url: 'https://youtube.com' },
-        { name: 'RUTUBE', url: 'https://rutube.ru' },
-        { name: 'GITHUB', url: 'https://github.com' },
+        { name: 'YOUTUBE', url: 'https://youtube.com/@Alemorf' },
+        { name: 'RUTUBE', url: 'https://rutube.ru/channel/23923803/videos/' },
+        { name: 'GITHUB', url: 'https://github.com/alemorf' },
         { name: 'EMAIL', url: 'javascript:ShowEmail()' },
     ];
 
