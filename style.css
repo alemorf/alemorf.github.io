@@ -51,7 +51,7 @@ a:hover {
 }
 /* Headers */
 .h1, .h2, h2 {
-    font-size: 18pt;
+    font-size: 1.5em;
     font-weight: normal;
     margin-left: -16pt;
     margin-right: -16pt;
@@ -83,7 +83,7 @@ p {
 .social-link {
     display: inline-flex;
     align-items: center;
-    font-size: 10pt;
+    font-size: 0.6em;
     line-height: 1;
     background: transparent url(link.png) 6px center no-repeat;
     padding: 2px 0px 0 36px;

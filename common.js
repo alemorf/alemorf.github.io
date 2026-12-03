@@ -8,9 +8,8 @@
     const args = {};
     for (const [key, value] of params.entries()) {
         if (key in args) {
-            if (!Array.isArray(args[key])) {
+            if (!Array.isArray(args[key]))
                 args[key] = [args[key]];
-            }
             args[key].push(value);
         } else {
             args[key] = value;
@@ -22,11 +21,10 @@
 
     window.MakeLanguageSwitchUrl = function() {
         const url = new URL(window.location.href);
-        if (window._en) {
+        if (window._en)
             url.searchParams.delete("language");
-        } else {
+        else
             url.searchParams.set("language", "english");
-        }
         return url.toString();
     };
 })();
