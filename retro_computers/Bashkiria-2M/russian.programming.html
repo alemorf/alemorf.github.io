@@ -15,28 +15,24 @@
 
 <h2>Карта памяти</h2>
 <style>
-th {
-    text-align: inherit;
-}
-.tbl2 {
+.tbl {
     border-collapse: collapse;
 }
-.tbl2 td, .tbl2 th {
-    padding: 2px 4px 2px 4px;
+.tbl > tbody > tr > td, .tbl > tbody > tr > th {
     text-align: center;
-}
-.tbl2 > tbody > tr > td, .tbl2 > tbody > tr > th {
     border: 1px solid black;
-}
-.tbl3 td, .tbl3 th {
-    text-align: center;
     padding: 2px 4px 2px 4px;
 }
-.tbl5 th {
+.tbl1 {
+    border-collapse: collapse;
+}
+.tbl1 > tbody > tr > td, .tbl1 > tbody > tr > th {
     text-align: left;
+    border: 1px solid black;
+    padding: 2px 4px 2px 4px;
 }
 </style>
-<table class="tbl2 tbl3">
+<table class="tbl">
 <tr><th></th><th>Режим 0</th><th>Режим 1</th><th>Режим 2</th><th>Режим 3</th><th>Режим 4</th><th>Режим 5</th><th>Режим 6</th><th>Режим 7</th></tr>
 <tr><th>0000h - 27FFh</th><td>ОЗУ</td><td>ОЗУ</td><td>ОЗУ</td><td>ОЗУ</td><td>ОЗУ</td><td>ОЗУ</td><td>ОЗУ</td><td>ПЗУ</td></tr>
 <tr><th>2800h - 2FFFh</th><td>ОЗУ</td><td>ОЗУ</td><td>Клавиатура</td><td>Клавиатура</td><td>Клавиатура</td><td>Клавиатура</td><td>ОЗУ</td><td>ПЗУ</td></tr>
@@ -53,20 +49,7 @@ th {
 
 <h2>Клавиатура</h2>
 
-<style>
-.tbl4 th {
-    vertical-align: middle;
-}
-.tbl4 td {
-    width:40pt;
-    text-align: center;
-}
-.tbl4 .d td {
-    font-size: 0.8em;
-}
-</style>
-
-<table class="tbl2 tbl4">
+<table class="tbl">
 <tr><th></th><th>D7</th><th>D6</th><th>D5</th><th>D4</th><th>D3</th><th>D2</th><th>D1</th><th>D0</th><th></th></tr>
 <tr><th>2801h</th><td>Ю</td><td>А</td><td>Б</td><td>Ц</td><td>Д</td><td>Е</td><td>Ф</td><td>Г</td><th rowspan="8">Основная<br>клавиатура</th></tr>
 <tr><th>2802h</th><td>Х</td><td>И</td><td>Й</td><td>К</td><td>Л</td><td>М</td><td>Н</td><td>О</td></tr>
@@ -83,7 +66,7 @@ th {
 
 <h2>Карта портов ввод-вывода</h2>
 
-<table class="tbl2 tbl5">
+<table class="tbl1">
 <tr><th>00h - 03h</th><th>КР580ВИ53, таймер</th></tr>
 <tr><td>00h</td><td>Канал A. Делитель частоты прерывания таймера, тактируется каналом C</td></tr>
 <tr><td>01h</td><td>Канал B. Делитель частоты звука, тактируется системной частотой</td></tr>
