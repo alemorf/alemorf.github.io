@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<link href="../style.css" rel="stylesheet" type="text/css">
+<link href="style.css" rel="stylesheet" type="text/css">
 <meta charset="utf-8">
 <style>
 .right_info {
@@ -55,7 +55,7 @@
 </style>
 </head>
 <body>
-<script src="../common.js"></script>
+<script src="common.js"></script>
 <script src="comps.js"></script>
 <script>
 const arg = window._args["id"];
@@ -166,13 +166,13 @@ function MakeMaterials(parent, level, folder, path) {
         parent.parentNode.insertBefore(div, parent);
         
         let a = document.createElement("div");
-        a.className = "social";
+        a.className = "h1_right";
         div.appendChild(a);
 
         let b = document.createElement("a");
         b.href = git_path + path;
         b.target = "_blank";            
-        b.innerHTML = "↗Смотреть на GitHub";
+        b.innerHTML = "Смотреть на GitHub↗";
         a.appendChild(b);
     }
     sorted.sort(function(ai, bi) {

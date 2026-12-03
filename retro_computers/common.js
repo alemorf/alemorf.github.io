@@ -4,6 +4,10 @@
     const scriptEl = document.currentScript || document.querySelector('script[src*="common.js"]');
     document._root_path = scriptEl ? new URL('.', scriptEl.src).href : '/';
 
+    const rootUrl = new URL(document._root_path, window.location.origin).href;
+    const currentUrl = window.location.origin + window.location.pathname;
+    document._is_root = currentUrl === rootUrl || currentUrl === rootUrl + 'index.html';
+
     const params = new URLSearchParams(window.location.search);
     const args = {};
     for (const [key, value] of params.entries()) {
@@ -49,14 +53,15 @@ function StartPage(title) {
     c.className = 'h1';
 
     const d = document.createElement('div');
-    
-    const homeLink = document.createElement('a');
-    homeLink.href = document._root_path + 'index.html';
-    homeLink.textContent = 'Алексей Морозов';
-
-    d.append(homeLink, ' ‣ ', title);
+    if (!document._is_root) {
+        const homeLink = document.createElement('a');
+        homeLink.className = "home";
+        homeLink.href = document._root_path + 'index.html';
+        homeLink.textContent = "←";
+        d.append(homeLink);
+    }
+    d.append(title);
     c.append(d);
-
     b.appendChild(c);
     a.appendChild(b);
     document.body.appendChild(a);    
@@ -75,21 +80,25 @@ function StartPage(title) {
     const socials = [
         { name: 'YouTube', url: 'https://www.youtube.com/@Alemorf' },
         { name: 'Rutube', url: 'https://rutube.ru/channel/23923803' },
-        { name: 'VK Video', url: 'https://vkvideo.ru/@alemorfhobby' },
-        { name: 'GitHub', url: 'https://github.com' },
+        { name: 'VKVideo', url: 'https://vkvideo.ru/@alemorfhobby' },
+        { name: 'GitHub', url: 'https://github.com/alemorf' },
         { name: 'Email', url: 'javascript:ShowEmail()' },
     ];
 
     const socialsWrap = document.createElement('div');
-    socialsWrap.className = 'social';
-
+    socialsWrap.className = "h1_right";
+    const alemorf = document.createElement('div');
+    alemorf.textContent = 'Алексей Морозов';
+    socialsWrap.append(alemorf);
+    const se = document.createElement('div');
     for (const item of socials) {
         const s = document.createElement('a');
         s.href = item.url;
-        s.textContent = "↗" + item.name;
+        s.textContent = item.name + "↗";
         if (!item.url.startsWith('javascript:'))
             s.target = '_blank';
-        socialsWrap.appendChild(s);
+        se.appendChild(s);
     }
+    socialsWrap.append(se);
     c.appendChild(socialsWrap);
 }

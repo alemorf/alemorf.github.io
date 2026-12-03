@@ -58,18 +58,27 @@ a:hover {
     margin-bottom: 16pt;
     color: white;
     background: #0072c6;
-    padding: 5pt 12pt;
+    padding: 3pt 12pt; 
     clear: both;
     display: flex;
+    align-items: center;
     flex-wrap: wrap-reverse;
 }
-.social {
+.home {
+    padding-right: 4pt;
+}
+.h1_right {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    font-size: 1rem;
+}
+.h1_right > div {
     margin-left: auto;
 }
-.social > a {
+.h1_right > div > a {
     color: #FFD;
     padding-left: 8px;
-    font-size: 1rem;
 }
 .h2, h2 {
     margin-top: 16pt;
