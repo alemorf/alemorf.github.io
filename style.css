@@ -61,9 +61,15 @@ a:hover {
     padding: 5pt 12pt;
     clear: both;
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;    
+    flex-wrap: wrap-reverse;
+}
+.social {
+    margin-left: auto;
+}
+.social > a {
+    color: #FFD;
+    padding-left: 8px;
+    font-size: 1rem;
 }
 .h2, h2 {
     margin-top: 16pt;
@@ -79,18 +85,5 @@ p {
 }
 .ul:before {
     content: "• ";
-}
-.social-link {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.6em;
-    line-height: 1;
-    background: transparent url(link.png) 6px center no-repeat;
-    padding: 2px 0px 0 36px;
-    height: 30px;
-    box-sizing: border-box;
-}
-.h1 > .social-link:not(.social-link ~ .social-link) {
-    margin-left: auto;
 }
 

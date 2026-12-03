@@ -48,11 +48,14 @@ function StartPage(title) {
     const c = document.createElement('div');
     c.className = 'h1';
 
+    const d = document.createElement('div');
+    
     const homeLink = document.createElement('a');
     homeLink.href = document._root_path + 'index.html';
     homeLink.textContent = 'Алексей Морозов';
 
-    c.append(homeLink, ' ‣ ' + title);
+    d.append(homeLink, ' ‣ ', title);
+    c.append(d);
 
     b.appendChild(c);
     a.appendChild(b);
@@ -62,28 +65,31 @@ function StartPage(title) {
     document.addEventListener('DOMContentLoaded', () => {
         while (a.nextSibling) {
             const node = a.nextSibling;
-            if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE') {
+            if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE')
                 a.parentNode.insertBefore(node, a);
-            } else {
+            else
                 b.appendChild(node);
-            }
         }
     });
 
     const socials = [
-        { name: 'YOUTUBE', url: 'https://youtube.com/@Alemorf' },
-        { name: 'RUTUBE', url: 'https://rutube.ru/channel/23923803/videos/' },
-        { name: 'GITHUB', url: 'https://github.com/alemorf' },
-        { name: 'EMAIL', url: 'javascript:ShowEmail()' },
+        { name: 'YouTube', url: 'https://www.youtube.com/@Alemorf' },
+        { name: 'Rutube', url: 'https://rutube.ru/channel/23923803' },
+        { name: 'VK Video', url: 'https://vkvideo.ru/@alemorfhobby' },
+        { name: 'GitHub', url: 'https://github.com' },
+        { name: 'Email', url: 'javascript:ShowEmail()' },
     ];
+
+    const socialsWrap = document.createElement('div');
+    socialsWrap.className = 'social';
 
     for (const item of socials) {
         const s = document.createElement('a');
-        s.className = 'social-link';
         s.href = item.url;
-        s.textContent = item.name;
+        s.textContent = "↗" + item.name;
         if (!item.url.startsWith('javascript:'))
             s.target = '_blank';
-        c.appendChild(s);
+        socialsWrap.appendChild(s);
     }
+    c.appendChild(socialsWrap);
 }

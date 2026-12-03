@@ -51,12 +51,6 @@
     padding-top: 60px;
 }
 .link {
-    padding-left: 32px;
-    padding-top: 6px;
-    background: url(../link.svg) left center no-repeat;
-    display: inline-block;
-    height: 24px;
-    text-shadow: 0pt 0pt 4px rgba(255, 255, 255, 1);
 }
 </style>
 </head>
@@ -171,12 +165,15 @@ function MakeMaterials(parent, level, folder, path) {
         div.innerHTML = "Материалы";
         parent.parentNode.insertBefore(div, parent);
         
-        let de = document.createElement("a");
-        de.className = "link github_link";
-        de.href = git_path + path;
-        de.target = "_blank";            
-        de.innerHTML = "Смотреть на GITHUB";
-        parent.appendChild(de);
+        let a = document.createElement("div");
+        a.className = "social";
+        div.appendChild(a);
+
+        let b = document.createElement("a");
+        b.href = git_path + path;
+        b.target = "_blank";            
+        b.innerHTML = "↗Смотреть на GitHub";
+        a.appendChild(b);
     }
     sorted.sort(function(ai, bi) {
         const a = folder.items[ai];
