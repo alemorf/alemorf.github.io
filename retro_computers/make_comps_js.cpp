@@ -175,11 +175,11 @@ static void SyncFile(const std::string& from_name, const std::string& to_name, b
         }
         from_file = std::string("<html lang=\"ru\">\n"
                     "<head>\n"
-                    "<link href=\"") + rel_path + "../style.css\" rel=\"stylesheet\" type=\"text/css\">\n"
+                    "<link href=\"") + rel_path + "style.css\" rel=\"stylesheet\" type=\"text/css\">\n"
                     "<meta charset=\"utf-8\">\n"
                     "</head>\n"
                     "<body>\n"
-                    "<script src=\"" + rel_path + "../common.js\"></script>\n"
+                    "<script src=\"" + rel_path + "common.js\"></script>\n"
                     "<script src=\"" + rel_path + "\"></script>\n"
                     "<script>StartPage(" + QuoteJs(title) + ")</script>\n"
                     + from_file + 
