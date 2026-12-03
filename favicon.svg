@@ -27,7 +27,7 @@
          offset="0"
          id="stop994" />
       <stop
-         style="stop-color:#ffff00;stop-opacity:0"
+         style="stop-color:#ffff00;stop-opacity:1"
          offset="1"
          id="stop996" />
     </linearGradient>
@@ -35,12 +35,12 @@
        inkscape:collect="always"
        xlink:href="#linearGradient998"
        id="radialGradient1000"
-       cx="78.185017"
-       cy="280.62882"
-       fx="78.185017"
-       fy="280.62882"
+       cx="78.185013"
+       cy="280.62881"
+       fx="78.185013"
+       fy="280.62881"
        r="26.603913"
-       gradientTransform="matrix(0.14621781,0,0,0.17628548,-3.3636664,239.49158)"
+       gradientTransform="matrix(0.22811757,0.0022547,-0.00255889,0.25889495,-9.1853549,216.05795)"
        gradientUnits="userSpaceOnUse" />
   </defs>
   <sodipodi:namedview
@@ -51,8 +51,8 @@
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
      inkscape:zoom="6.8952049"
-     inkscape:cx="29.368235"
-     inkscape:cy="37.779878"
+     inkscape:cx="19.941394"
+     inkscape:cy="16.315686"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
      showgrid="true"
@@ -84,133 +84,129 @@
      inkscape:groupmode="layer"
      id="layer1"
      transform="translate(0,-281)">
+    <path
+       id="path1866-6"
+       style="fill:none;stroke:none;stroke-width:1.23043;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
+       d="m 7.9319716,284.19858 c -2.1249759,-10e-6 -3.8476289,1.7226 -3.8476644,3.84758 4.92e-5,1.17265 0.8707363,2.18545 1.5251247,3.18078 0.5380267,0.81837 0.044043,2.34972 1.0320087,2.34972 h 2.6181117 c 1.0867607,0 0.3990146,-1.36727 1.0704917,-2.34972 0.685921,-1.00357 1.449442,-2.00813 1.449494,-3.18078 -3.6e-5,-2.12494 -1.722628,-3.84754 -3.8475664,-3.84758 z"
+       sodipodi:nodetypes="ccsccscc"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#000000;stroke:none;stroke-width:0.922821;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.6;paint-order:stroke fill markers"
+       d="m 6.6415759,293.44488 a 0.23072854,0.23072854 0 0 0 -0.2307055,0.23071 v 1.94897 c 0,0.12911 0.00248,0.26009 0.1102464,0.3773 0.1077784,0.11721 0.2496618,0.12707 0.3679876,0.12707 h 0.1105463 l 0.3184213,0.57316 a 0.23072854,0.23072854 0 0 0 0.2015673,0.11866 h 0.9606714 a 0.23072854,0.23072854 0 0 0 0.2015673,-0.11866 l 0.3181215,-0.57316 h 0.1048388 c 0.1227845,0 0.2618246,-0.0113 0.37009,-0.12437 0.1082651,-0.1131 0.1141527,-0.24588 0.1141517,-0.36739 v -1.96158 a 0.23072854,0.23072854 0 0 0 -0.2307056,-0.23071 z"
+       id="path22822"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       id="aaa"
+       style="fill:url(#radialGradient1000);fill-opacity:1;stroke:#000000;stroke-width:0.488327;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1;paint-order:normal"
+       d="m 7.9319716,284.19858 c -2.1249759,-10e-6 -3.8476289,1.7226 -3.8476644,3.84758 4.92e-5,1.17265 0.8707363,2.18545 1.5251247,3.18078 0.5380267,0.81837 0.044043,2.34972 1.0320087,2.34972 h 2.6181117 c 1.0867607,0 0.3990146,-1.36727 1.0704917,-2.34972 0.685921,-1.00357 1.449442,-2.00813 1.449494,-3.18078 -3.6e-5,-2.12494 -1.722628,-3.84754 -3.8475664,-3.84758 z"
+       sodipodi:nodetypes="ccsccscc"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 1.4052538,287.774 a 0.28005337,0.28005337 0 0 0 -0.2800533,0.28005 0.28005337,0.28005337 0 0 0 0.2800533,0.28005 H 2.6403341 A 0.28005337,0.28005337 0 0 0 2.9203873,288.05405 0.28005337,0.28005337 0 0 0 2.6403341,287.774 Z"
+       id="nu1"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 13.359665,287.774 a 0.28005337,0.28005337 0 0 0 -0.280052,0.28005 0.28005337,0.28005337 0 0 0 0.280052,0.28005 h 1.235079 a 0.28005337,0.28005337 0 0 0 0.280054,-0.28005 0.28005337,0.28005337 0 0 0 -0.280054,-0.28005 z"
+       id="nu7"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 2.4288341,284.51399 a 0.28005337,0.28005337 0 0 0 -0.382522,0.10245 0.28005337,0.28005337 0 0 0 0.1024689,0.38253 l 1.0695276,0.61772 a 0.28005337,0.28005337 0 0 0 0.3825204,-0.10246 0.28005337,0.28005337 0 0 0 -0.1024679,-0.38289 z"
+       id="nu2"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 12.781691,290.4914 a 0.28005337,0.28005337 0 0 0 -0.382519,0.10245 0.28005337,0.28005337 0 0 0 0.102464,0.38252 l 1.069527,0.61735 a 0.28005337,0.28005337 0 0 0 0.382522,-0.10245 0.28005337,0.28005337 0 0 0 -0.102463,-0.38252 z"
+       id="nu8"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 11.224624,282.07227 a 0.28005337,0.28005337 0 0 0 -0.169928,0.13055 l -0.617357,1.06952 a 0.28005337,0.28005337 0 0 0 0.102463,0.38254 0.28005337,0.28005337 0 0 0 0.382523,-0.10246 l 0.617355,-1.06953 a 0.28005337,0.28005337 0 0 0 -0.102464,-0.38251 0.28005337,0.28005337 0 0 0 -0.21259,-0.0281 z"
+       id="nu5"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 8.0000004,281.17924 a 0.28005337,0.28005337 0 0 0 -0.2800533,0.28006 v 1.23507 a 0.28005337,0.28005337 0 0 0 0.2800533,0.28007 0.28005337,0.28005337 0 0 0 0.2800533,-0.28007 v -1.23507 a 0.28005337,0.28005337 0 0 0 -0.2800533,-0.28006 z"
+       id="nu4"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 4.7750103,282.07227 a 0.28005337,0.28005337 0 0 0 -0.2125921,0.0281 0.28005337,0.28005337 0 0 0 -0.1024679,0.38251 l 0.6177199,1.06953 a 0.28005337,0.28005337 0 0 0 0.3825221,0.10246 0.28005337,0.28005337 0 0 0 0.1024679,-0.38253 l -0.6177195,-1.06955 a 0.28005337,0.28005337 0 0 0 -0.1699299,-0.13055 z"
+       id="nu3"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 3.2183082,290.4914 -1.0695276,0.61735 a 0.28005337,0.28005337 0 0 0 -0.1024689,0.38252 0.28005337,0.28005337 0 0 0 0.3825219,0.10245 l 1.0695274,-0.61735 a 0.28005337,0.28005337 0 0 0 0.1024679,-0.38252 0.28005337,0.28005337 0 0 0 -0.3825207,-0.10245 z"
+       id="nu0"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.461412;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 13.571164,284.51399 -1.069527,0.61735 a 0.28005337,0.28005337 0 0 0 -0.102464,0.38289 0.28005337,0.28005337 0 0 0 0.38252,0.10246 l 1.069527,-0.61772 a 0.28005337,0.28005337 0 0 0 0.102463,-0.38253 0.28005337,0.28005337 0 0 0 -0.382522,-0.10245 z"
+       id="nu6"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="fill:#ffffff;stroke:#ffffff;stroke-width:0.230706;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 6.8390351,294.31762 2.2723212,-0.22723"
+       id="path8552"
+       sodipodi:nodetypes="cc"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="fill:#ffffff;stroke:#ffffff;stroke-width:0.230706;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 6.8390351,294.99931 2.2723212,-0.22722"
+       id="path8552-6"
+       sodipodi:nodetypes="cc"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="fill:#ffffff;stroke:#ffffff;stroke-width:0.230706;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 6.8390351,295.68102 2.2723212,-0.22724"
+       id="path8552-5"
+       sodipodi:nodetypes="cc"
+       inkscape:export-filename="./ray2.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
     <g
-       id="g2638"
-       transform="translate(-0.13309458,-0.06919548)">
+       aria-label="А"
+       transform="matrix(0.16202694,0,0,0.1459977,-31.134296,266.0498)"
+       id="text8702"
+       style="font-size:52.0295px;font-family:'GOST type B';-inkscape-font-specification:'GOST type B';word-spacing:0px;fill:#ff0000;fill-opacity:1;stroke:none;stroke-width:4;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       inkscape:export-filename="logo.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96">
       <path
-         id="path1866-6"
-         style="fill:none;stroke:none;stroke-width:1.16974;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         d="m 8.0684216,284.5046 c -2.0201687,-10e-6 -3.6578578,1.63763 -3.6578915,3.65781 4.68e-5,1.11481 0.8277902,2.07766 1.4499031,3.0239 0.5114904,0.778 0.041871,2.23382 0.9811084,2.23382 h 2.4889823 c 1.0331601,0 0.3793346,-1.29983 1.0176931,-2.23382 0.652091,-0.95408 1.377954,-1.90909 1.378003,-3.0239 -3.4e-5,-2.02014 -1.637665,-3.65778 -3.6577984,-3.65781 z"
-         sodipodi:nodetypes="ccsccscc"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#000000;stroke:none;stroke-width:0.877306;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:0.6;paint-order:stroke fill markers"
-         d="m 6.8416703,293.29485 a 0.21934864,0.21934864 0 0 0 -0.2193268,0.21933 v 1.85285 c 0,0.12274 0.00236,0.24726 0.1048089,0.35869 0.1024626,0.11143 0.2373481,0.1208 0.3498379,0.1208 h 0.105094 l 0.3027162,0.54489 a 0.21934864,0.21934864 0 0 0 0.1916257,0.11281 h 0.9132896 a 0.21934864,0.21934864 0 0 0 0.1916257,-0.11281 l 0.3024312,-0.54489 h 0.099668 c 0.1167286,0 0.248911,-0.0107 0.3518366,-0.11823 0.1029253,-0.10753 0.1085225,-0.23376 0.1085215,-0.34927 v -1.86484 A 0.21934864,0.21934864 0 0 0 9.424472,293.29485 Z"
-         id="path22822"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         id="aaa"
-         style="fill:url(#radialGradient1000);fill-opacity:1;stroke:#000000;stroke-width:0.464242;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1;paint-order:normal"
-         d="m 8.0684216,284.5046 c -2.0201687,-10e-6 -3.6578578,1.63763 -3.6578915,3.65781 4.68e-5,1.11481 0.8277902,2.07766 1.4499031,3.0239 0.5114904,0.778 0.041871,2.23382 0.9811084,2.23382 h 2.4889823 c 1.0331601,0 0.3793346,-1.29983 1.0176931,-2.23382 0.652091,-0.95408 1.377954,-1.90909 1.378003,-3.0239 -3.4e-5,-2.02014 -1.637665,-3.65778 -3.6577984,-3.65781 z"
-         sodipodi:nodetypes="ccsccscc"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 1.8636118,287.90367 a 0.2662407,0.2662407 0 0 0 -0.2662406,0.26624 0.2662407,0.2662407 0 0 0 0.2662406,0.26624 H 3.037776 a 0.2662407,0.2662407 0 0 0 0.2662406,-0.26624 0.2662407,0.2662407 0 0 0 -0.2662406,-0.26624 z"
-         id="nu1"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 13.228413,287.90367 a 0.2662407,0.2662407 0 0 0 -0.26624,0.26624 0.2662407,0.2662407 0 0 0 0.26624,0.26624 h 1.174163 a 0.2662407,0.2662407 0 0 0 0.266241,-0.26624 0.2662407,0.2662407 0 0 0 -0.266241,-0.26624 z"
-         id="nu7"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 2.8367075,284.80445 a 0.2662407,0.2662407 0 0 0 -0.3636554,0.0974 0.2662407,0.2662407 0 0 0 0.097415,0.36366 l 1.0167768,0.58725 a 0.2662407,0.2662407 0 0 0 0.3636539,-0.0974 0.2662407,0.2662407 0 0 0 -0.097414,-0.36401 z"
-         id="nu2"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 12.678945,290.48704 a 0.2662407,0.2662407 0 0 0 -0.363652,0.0974 0.2662407,0.2662407 0 0 0 0.09741,0.36365 l 1.016776,0.58691 a 0.2662407,0.2662407 0 0 0 0.363656,-0.0974 0.2662407,0.2662407 0 0 0 -0.09741,-0.36365 z"
-         id="nu8"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 11.198675,282.48316 a 0.2662407,0.2662407 0 0 0 -0.161547,0.12411 l -0.586908,1.01677 a 0.2662407,0.2662407 0 0 0 0.09741,0.36367 0.2662407,0.2662407 0 0 0 0.363656,-0.0974 l 0.586906,-1.01678 a 0.2662407,0.2662407 0 0 0 -0.09741,-0.36365 0.2662407,0.2662407 0 0 0 -0.202105,-0.0267 z"
-         id="nu5"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 8.1330951,281.63417 a 0.2662407,0.2662407 0 0 0 -0.2662406,0.26625 v 1.17416 a 0.2662407,0.2662407 0 0 0 0.2662406,0.26625 0.2662407,0.2662407 0 0 0 0.2662407,-0.26625 v -1.17416 a 0.2662407,0.2662407 0 0 0 -0.2662407,-0.26625 z"
-         id="nu4"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 5.0671666,282.48316 a 0.2662407,0.2662407 0 0 0 -0.2021067,0.0267 0.2662407,0.2662407 0 0 0 -0.097414,0.36365 l 0.587253,1.01678 a 0.2662407,0.2662407 0 0 0 0.3636555,0.0974 0.2662407,0.2662407 0 0 0 0.097414,-0.36366 l -0.5872526,-1.0168 a 0.2662407,0.2662407 0 0 0 -0.1615487,-0.12411 z"
-         id="nu3"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 3.5872435,290.48704 -1.0167768,0.58691 a 0.2662407,0.2662407 0 0 0 -0.097415,0.36365 0.2662407,0.2662407 0 0 0 0.3636554,0.0974 l 1.0167766,-0.58691 a 0.2662407,0.2662407 0 0 0 0.097414,-0.36365 0.2662407,0.2662407 0 0 0 -0.3636542,-0.0974 z"
-         id="nu0"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="color:#000000;fill:#ff0000;stroke:none;stroke-width:0.438654;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         d="m 13.42948,284.80445 -1.016776,0.5869 a 0.2662407,0.2662407 0 0 0 -0.09741,0.36401 0.2662407,0.2662407 0 0 0 0.363653,0.0974 l 1.016776,-0.58725 a 0.2662407,0.2662407 0 0 0 0.09741,-0.36366 0.2662407,0.2662407 0 0 0 -0.363656,-0.0974 z"
-         id="nu6"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="fill:#ffffff;stroke:#ffffff;stroke-width:0.219327;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 7.0293905,294.12455 2.1602467,-0.21602"
-         id="path8552"
-         sodipodi:nodetypes="cc"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="fill:#ffffff;stroke:#ffffff;stroke-width:0.219327;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="M 7.0293905,294.77262 9.1896372,294.5566"
-         id="path8552-6"
-         sodipodi:nodetypes="cc"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <path
-         style="fill:#ffffff;stroke:#ffffff;stroke-width:0.219327;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         d="m 7.0293905,295.4207 2.1602467,-0.21603"
-         id="path8552-5"
-         sodipodi:nodetypes="cc"
-         inkscape:export-filename="./ray2.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96" />
-      <g
-         aria-label="А"
-         transform="matrix(0.15403552,0,0,0.13879686,-29.071036,267.25094)"
-         id="text8702"
-         style="font-size:52.0295px;font-family:'GOST type B';-inkscape-font-specification:'GOST type B';word-spacing:0px;fill:#ff0000;fill-opacity:1;stroke:none;stroke-width:4;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-         inkscape:export-filename="logo.png"
-         inkscape:export-xdpi="96"
-         inkscape:export-ydpi="96">
-        <path
-           id="path2162"
-           style="color:#000000;-inkscape-font-specification:'GOST type B';fill:#ff0000;fill-opacity:1;stroke:none;stroke-width:15.1181;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-           d="m 958.46289,467.82422 a 7.9640054,7.1761304 0 0 0 -6.82812,3.48242 c -20.30165,30.45249 -35.89859,61.81433 -46.0293,117.5332 a 7.9632091,7.1754128 0 0 0 6.57031,8.24024 7.9632091,7.1754128 0 0 0 9.14649,-5.92188 c 1.89063,-10.39848 3.95828,-19.85045 6.20507,-28.54492 21.61241,1.98658 40.11431,1.99397 61.86914,-0.002 2.24723,8.69556 4.31613,18.14696 6.20704,28.54687 a 7.9632091,7.1754128 0 0 0 9.14448,5.92188 7.9632091,7.1754128 0 0 0 6.5723,-8.24024 c -10.1307,-55.71887 -25.72764,-87.08071 -46.02928,-117.5332 a 7.9640054,7.1761304 0 0 0 -6.82813,-3.48242 z m 0,21.96094 c 10.60224,17.1312 19.58325,35.00456 26.94922,58.76172 -18.99998,1.63958 -35.01986,1.63217 -53.89844,0 7.36587,-23.75709 16.34668,-41.63021 26.94922,-58.76172 z"
-           transform="matrix(0.25115503,0,0,0.27872961,0.38663597,-5.969642e-7)" />
-      </g>
+         id="path2162"
+         style="color:#000000;-inkscape-font-specification:'GOST type B';fill:#ff0000;fill-opacity:1;stroke:none;stroke-width:15.1181;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+         d="m 958.46289,467.82422 a 7.9640054,7.1761304 0 0 0 -6.82812,3.48242 c -20.30165,30.45249 -35.89859,61.81433 -46.0293,117.5332 a 7.9632091,7.1754128 0 0 0 6.57031,8.24024 7.9632091,7.1754128 0 0 0 9.14649,-5.92188 c 1.89063,-10.39848 3.95828,-19.85045 6.20507,-28.54492 21.61241,1.98658 40.11431,1.99397 61.86914,-0.002 2.24723,8.69556 4.31613,18.14696 6.20704,28.54687 a 7.9632091,7.1754128 0 0 0 9.14448,5.92188 7.9632091,7.1754128 0 0 0 6.5723,-8.24024 c -10.1307,-55.71887 -25.72764,-87.08071 -46.02928,-117.5332 a 7.9640054,7.1761304 0 0 0 -6.82813,-3.48242 z m 0,21.96094 c 10.60224,17.1312 19.58325,35.00456 26.94922,58.76172 -18.99998,1.63958 -35.01986,1.63217 -53.89844,0 7.36587,-23.75709 16.34668,-41.63021 26.94922,-58.76172 z"
+         transform="matrix(0.25115503,0,0,0.27872961,0.38663597,-5.969642e-7)" />
     </g>
     <script
        id="mesh_polyfill"
