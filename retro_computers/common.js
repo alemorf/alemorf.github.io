@@ -57,7 +57,7 @@ function StartPage(title) {
         const homeLink = document.createElement('a');
         homeLink.className = "home";
         homeLink.href = document._root_path + 'index.html';
-        homeLink.textContent = "←";
+        homeLink.textContent = "↖";
         d.append(homeLink);
     }
     d.append(title);
@@ -88,7 +88,7 @@ function StartPage(title) {
     const socialsWrap = document.createElement('div');
     socialsWrap.className = "h1_right";
     const alemorf = document.createElement('div');
-    alemorf.textContent = 'Алексей Морозов';
+    alemorf.textContent = 'Алексей Морозов (Alemorf)';
     socialsWrap.append(alemorf);
     const se = document.createElement('div');
     for (const item of socials) {
