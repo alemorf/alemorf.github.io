@@ -19898,7 +19898,7 @@ dir:1,
 items:{
 "english.txt":{
 name:"Electronica NC-8010",
-params:"Year\x09≤1981\x0ARAM\x0932 kB\x0ACPU\x09K1801VE1\x0AGraph\x09512x256x2\x0AGrouph\x09BK0010",
+params:"Year\x09≤1981\x0ARAM\x0932 kB\x0ACPU\x09K1801VE1\x0AGraph\x09512x256x2\x0AGrouph\x09BK-0010",
 body:"The Elektronika NTs-8010 is a prototype of the BK-0010 computer. Only a few\x0Aunits were ever produced. You can see it on display at the corporate museums of\x0AAngstrem and Sitronics.\x0A\x0AUp until around 1980, processors and microcontrollers developed by NIITT\x0A(Scientific Research Institute of Precision Technology) used their own\x0Aproprietary instruction set. The Elektronika NTs-8010 likely uses the K1801VE1\x0Amicrocontroller as its central processor. It features the ENTs-80T instruction\x0Aset, with 2 KB of ROM and 256 bytes of RAM built right onto the chip.\x0AInterestingly, its instruction set includes a hardware multiplication command\x0Afor 16-bit numbers.\x0A\x0AAround 1980, NIITT switched to the PDP-11 instruction set—whether by official\x0Aorder or on their own initiative, history doesn't say. The engineers redesigned\x0Athe 16-bit K1801VE1 microcontroller (with the ENTs-80T architecture) into the\x0A16-bit K1801VM1 microprocessor running the PDP-11 instruction set. They stripped\x0Aout the built-in ROM and RAM, but kept a programmable timer inside the K1801VM1\x0Athat works just like the timer in a typical microcontroller. For example, it\x0Acan count pulses arriving at one of the CPU's pins.\x0A\x0AThe BK-0010 computer already uses this newer K1801VM1 microprocessor.\x0A\x0A",},
 "photo":{
 dir:1,
@@ -19914,7 +19914,7 @@ items:{
 },
 "russian.txt":{
 name:"Электроника НЦ-8010",
-params:"Год\x09≤1981\x0AОЗУ\x0932 кБ\x0AПроц\x09К1801ВЕ1\x0AГрафика\x09512x256x2\x0AГруппа\x09БК0010",
+params:"Год\x09≤1981\x0AОЗУ\x0932 кБ\x0AПроц\x09К1801ВЕ1\x0AГрафика\x09512x256x2\x0AГруппа\x09БК-0010",
 body:"«Электроника НЦ-8010» — это прототип компьютера «БК-0010». Он был произведен\x0Aвсего в нескольких экземплярах. Увидеть его можно в музеях компаний «Ангстрем»\x0Aи «Ситроникс».\x0A\x0AПримерно до 1980 года процессоры и микроконтроллеры НИИТТ имели собственную\x0Aсистему команд. Вероятно, в компьютере «Электроника НЦ-8010» в качестве\x0Aцентрального процессора используется микроконтроллер К1801ВЕ1. У него система\x0Aкоманд ЭНЦ-80Т, а в сам кристалл встроено 2 килобайта постоянной памяти и\x0A256 байт оперативной. Интересно, что среди инструкций этого микроконтроллера\x0Aесть команда умножения 16-битных чисел.\x0A\x0AПримерно после 1980 года НИИ точной технологии перешел на систему команд PDP-11.\x0AПриказали им или это было сделано по собственной инициативе — история\x0Aумалчивает. Разработчики переделали 16-битный микроконтроллер К1801ВЕ1 с\x0Aсистемой команд ЭНЦ-80Т в 16-битный микропроцессор К1801ВМ1 с системой команд\x0APDP-11. Они убрали постоянную и оперативную память, но оставили в К1801ВМ1\x0Aпрограммируемый таймер, похожий по функциям на таймер любого микроконтроллера.\x0AНапример, он может считать импульсы, поступающие на ножку процессора.\x0A\x0AВ компьютере «БК-0010» используется уже новый микропроцессор К1801ВМ1.\x0A\x0A",},
 "doc":{
 dir:1,
