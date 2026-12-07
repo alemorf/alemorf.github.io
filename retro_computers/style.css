@@ -64,7 +64,7 @@ a:hover {
     align-items: center;
     flex-wrap: wrap-reverse;
 }
-.home {
+.h1_home {
     padding-right: 4pt;
 }
 .h1_right {
@@ -73,18 +73,19 @@ a:hover {
     flex-direction: column;
     font-size: 1rem;
 }
-.h1_right > div {
-    color: #FEC;
+.h1_right > div{
     margin-left: auto;
 
-    background-image: linear-gradient(0, #f80, #fff);
+    color: transparent;
+    background-image: linear-gradient(0, #888, #fff, #fff);
     -webkit-background-clip: text;
     background-clip: text;
-    color: rgba(255,255,255,0.5);    
 }
 .h1_right > div > a {
     padding-left: 8px;
-    color: rgba(255,255,255,0.5);    
+    background-image: linear-gradient(0, #fc8, #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
 }
 .h2, h2 {
     margin-top: 16pt;

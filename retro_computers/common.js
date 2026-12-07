@@ -55,7 +55,7 @@ function StartPage(title) {
     const d = document.createElement('div');
     if (!document._is_root) {
         const homeLink = document.createElement('a');
-        homeLink.className = "home";
+        homeLink.className = "h1_home";
         homeLink.href = document._root_path + 'index.html';
         homeLink.textContent = "↖";
         d.append(homeLink);

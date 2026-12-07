@@ -19,9 +19,6 @@
     padding-top: 2px;
     padding-bottom: 2px;
 }
-#materials {
-    padding-bottom: 16px;
-}
 .materials_level {
     padding-left: 24px;
     display: none;    
@@ -33,11 +30,6 @@
     padding-bottom: 4px;
     display: inline-block;
 }
-.github_link {
-    text-align: right;
-    float: right;
-    display: block;    
-}
 .materials_file {
     background: url(file.png) left center no-repeat;
 }
@@ -47,10 +39,16 @@
 .materials_opened_folder {
     background: url(folder_opened.png) left center no-repeat;
 }
-.links_div {
-    padding-top: 60px;
+.photo_card {
+    display: inline-block;
+    width: 300px;
+    height: 200px;
 }
-.link {
+.photo_card img {
+    display: block; /* no spaces after */
+    object-fit: contain; /* do not distort proportions */
+    width: 100%;
+    height: 100%;
 }
 </style>
 </head>
@@ -59,11 +57,10 @@
 <script src="comps.js"></script>
 <script>
 const arg = window._args["id"];
-const comp = comps.items[arg];
+const comp = comps.items[arg] ?? { items: {} };
 let descr_file = comp.items[window._en ? "english.txt" : "russian.txt"];
-if (!descr_file) {
-    descr_file = { name:arg, params:"", body:"" };
-}
+if (!descr_file)
+    descr_file = { name: arg, params:"", body: (window._en ? "Computer not found" : "Компьютер не найден" )};
 StartPage(descr_file.name);
 
 const content = document.createDocumentFragment();
@@ -79,19 +76,19 @@ if (right_html != "") {
 }
 
 function MakeArticles(container) {
-    if (comp.synced && comp.synced.length != 0) {
+    if (comp.synced && Object.keys(comp.synced).length > 0) {
         const h2 = document.createElement("div");
         h2.className = "h2";
-        h2.textContent = "Статьи";
+        h2.textContent = window._en ? "Articles" : "Статьи";
         container.appendChild(h2);
-
         for (let i in comp.synced) {
+            const p = document.createElement("p");
             const a = document.createElement("a");
             a.className = "link";
             a.href = i;
-            a.textContent = comp.synced[i];
-            container.appendChild(a);
-            container.appendChild(document.createElement("br"));
+            a.textContent = comp.synced[i] + "↗";
+            p.appendChild(a);
+            container.appendChild(p);
         }
     }
 }
@@ -109,38 +106,27 @@ MakeArticles(content);
 
 /* Photos */
 
-function ShowPhotos(container) {
-    if (!comp.items["photo"] || !comp.items["photo"].items) return;
-    let photos = [];
-    for (const i in comp.items["photo"].items) {
-        photos.push(i);
-    }
+const photos = Object.keys(comp.items.photo?.items ?? {});
+if (photos.length > 0) {
     photos.sort(function(a, b) {
-        const x = a.split(".")[0] * 1;
-        const y = b.split(".")[0] * 1;
-        return (x < y) ? -1 : ((x > y) ? 1 : 0);
+        return parseInt(a, 10) - parseInt(b, 10);
     });
-    if (photos.length > 0) {
-        const h2 = document.createElement("div");
-        h2.className = "h2";
-        h2.textContent = "Фотографии";
-        container.appendChild(h2);
 
-        for (const i in photos) {
-            const u = photos[i];
-            const y = arg + "/photo/" + u;
-            const div = document.createElement("div");
-            div.className = "border";
-            div.style.cssText = "width:300px;height:200px;background:url(" + y + ") center center no-repeat";
-            div.onclick = function() {
-                document.location = "photo.html?path=" + arg + "&n=" + u;
-            };
-            container.appendChild(div);
-        }
+    const h2 = document.createElement("div");
+    h2.className = "h2";
+    h2.textContent = window._en ? "Photos" : "Фотографии";
+    content.appendChild(h2);
+
+    for (const u of photos) {
+        const a = document.createElement("a");
+        a.className = "border photo_card";
+        a.href = "photo.html?path=" + encodeURIComponent(arg) + "&n=" + encodeURIComponent(u);
+        const img = document.createElement("img");
+        img.src = encodeURIComponent(arg) + "/photo/" + encodeURIComponent(u);
+        a.appendChild(img);
+        content.appendChild(a);
     }
 }
-
-ShowPhotos(content);
 
 /* Materials */
 
@@ -154,15 +140,13 @@ function MakeMaterials(parent, level, folder, path) {
         "english.txt": {},
     };
     let sorted = [];
-    for (const i in folder.items) {
-        if ((level > 0) || (!hide_top_file[i] && !i.match(/.html$/))) {
+    for (const i in folder.items)
+        if ((level > 0) || (!hide_top_file[i] && !i.match(/.html$/)))
             sorted.push(i);
-        }
-    }
     if ((level == 0) && (sorted.length != 0)) {
         let div = document.createElement("div");
         div.className = "h2";
-        div.innerHTML = "Материалы";
+        div.textContent = window._en ? "Materials" : "Материалы";
         parent.parentNode.insertBefore(div, parent);
         
         let a = document.createElement("div");
@@ -172,7 +156,7 @@ function MakeMaterials(parent, level, folder, path) {
         let b = document.createElement("a");
         b.href = git_path + path;
         b.target = "_blank";            
-        b.innerHTML = "Смотреть на GitHub↗";
+        b.textContent = window._en ? "View on GitHub↗" : "Смотреть на GitHub↗";
         a.appendChild(b);
     }
     sorted.sort(function(ai, bi) {
@@ -181,7 +165,7 @@ function MakeMaterials(parent, level, folder, path) {
         const r = (a.dir ? 0 : 1) - (b.dir ? 0 : 1);
         if (r)
             return r;
-        return ai.localeCompare(bi, "ru");
+        return ai.localeCompare(bi, "ru", { numeric: true });
     });
     for (const i in sorted) {
         const id = sorted[i];
@@ -189,11 +173,11 @@ function MakeMaterials(parent, level, folder, path) {
         if (file.dir) {
             let de = document.createElement("a");
             let ie = document.createElement("div");
-            de.innerHTML = id;
+            de.textContent = id;
             de.className = "materials_closed_folder";
             de._link = file;
             de._div = ie;
-            de._path = path + "/" + id;
+            de._path = path + "/" + encodeURIComponent(id);
             ie.className = "materials_level";
             parent.appendChild(de);
             parent.appendChild(document.createElement("br"));
@@ -204,13 +188,13 @@ function MakeMaterials(parent, level, folder, path) {
                 }
                 this._hidden = !this._hidden;
                 this.className = this._hidden ? "materials_opened_folder" : "materials_closed_folder";
-                this.nextSibling.nextSibling.style.display = this._hidden ? "block" : "none";        
+                this._div.style.display = this._hidden ? "block" : "none";
             }
         } else {
             let de = document.createElement("a");
-            de.href = big_path + path + "/" + id;
+            de.href = big_path + path + "/" + encodeURIComponent(id);
             de.target = "_blank";            
-            de.innerHTML = id + ((file.name && !document._en) ? (" - " + file.name) : "");
+            de.textContent = id + ((file.name && !window._en) ? (" - " + file.name) : "");
             de.className = "materials_file";
             parent.appendChild(de);
             parent.appendChild(document.createElement("br"));
@@ -219,11 +203,10 @@ function MakeMaterials(parent, level, folder, path) {
 }
 
 const materialsDiv = document.createElement("div");
-materialsDiv.id = "materials";
 content.appendChild(materialsDiv);
-MakeMaterials(materialsDiv, 0, comp, arg);
+MakeMaterials(materialsDiv, 0, comp, encodeURIComponent(arg));
 
-document._main.appendChild(content);
+document._main.appendChild(content)
 </script>
 </body>
 </html>
