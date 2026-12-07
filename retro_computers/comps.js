@@ -9855,7 +9855,7 @@ dir:1,
 items:{
 "english.txt":{
 name:"Alfa-BK",
-params:"Year\x09≤1990\x0ARAM\x0932 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 1.7 MHz\x0AText\x0964x25x2\x0AGraph\x09128x62x2\x0AGroup\x09Radio-86RK",
+params:"Year\x091989\x0ARAM\x0932 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 1.7 MHz\x0AText\x0964x25x2, 64x31x2\x0AGraph\x09128x62x2\x0AGroup\x09Radio-86RK",
 body:"The Alfa-BK is a Radio-86RK clone featuring 32 KB of RAM inside a heavy-duty\x0A3 mm steel case—the case alone weighs 5 kg. It uses an ultra-simple membrane\x0Akeyboard made of a couple of film layers glued directly onto a PCB; pressing\x0Athe film down against the board closes the contact. Even 25 years later,\x0Athe keyboard works flawlessly.\x0A",},
 "photo":{
 dir:1,
@@ -9872,7 +9872,7 @@ items:{
 },
 "russian.txt":{
 name:"Альфа-БК",
-params:"Год\x09≤1990\x0AОЗУ\x0932 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 1.7 МГц\x0AТекст\x0964x25x2\x0AГрафика\x09128x62x2\x0AГруппа\x09Радио-86РК",
+params:"Год\x091989\x0AОЗУ\x0932 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 1.7 МГц\x0AТекст\x0964x25x2, 64x31x2\x0AГрафика\x09128x62x2\x0AГруппа\x09Радио-86РК",
 body:"«Альфа-БК» — это компьютер «Радио-86РК» с 32 КБ ОЗУ в стальном корпусе толщиной\x0A3 мм. Один корпус весит 5 кг. В этом компьютере использована простейшая\x0Aклавиатура: на лист текстолита наклеена пара слоёв плёнки. Пользователь\x0Aприжимает пальцем плёнку к текстолиту и замыкает контакт. Даже спустя 35 лет\x0Aклавиатура работает чётко.\x0A",},
 "firmware":{
 dir:1,
@@ -10902,7 +10902,7 @@ dir:1,
 items:{
 "english.txt":{
 name:"Electronica MS6313",
-params:"Year\x09≤1991",
+params:"Year\x091990",
 body:"The \x22Elektronika MS 6313\x22 is a Soviet 9-pin dot matrix printer developed by the\x0AMercury Design Bureau in Smolensk (hence the name of its signature built-in\x0Afont, Mercury) and manufactured at the Kentavr and Diffuzion plants. Serial\x0Aproduction lasted only a short time—roughly from 1990 to 1992—before being\x0Adiscontinued amid the collapse of the USSR. Nevertheless, the printer remained\x0Ain demand and reliably served in people's homes for at least another 15 years,\x0Aincluding mine.\x0A\x0AThe printer connects to a computer via LPT/Centronics/IRPR-M or \x0ACOM/RS-232/\x22Styk S2\x22 ports. It uses the Epson protocol and is fully compatible\x0Awith the Epson LX-800 (early firmware versions used the command set of the\x0A\x22Elektronika MS 6307\x22 printer). Thanks to this, the device easily worked with\x0Amost computers and software without the need to hunt down rare drivers.\x0A\x0AThe unit can print in several built-in fonts, supports downloadable custom\x0Afonts, and features italics, underlining, and bold text (achieved via a double\x0Apass of the print head), as well as condensing or expanding text ranging from\x0A40 to 160 characters per line. Naturally, it can also print graphics. The print\x0Aresolution ranges from 60×72 to 240×216 dots per inch (dpi).\x0A\x0ADiagnostic routines are built into the ROM. Holding down the \x22ГОТ\x22 (Ready),\x0A\x22ПС\x22 (Line Feed), or \x22ПФ\x22 (Form Feed) button on the control panel while powering\x0Aon the printer causes it to endlessly print various test sequences. You can\x0Aswitch between draft and near-letter-quality (NLQ) modes on the fly during the\x0Atest using the \x22КАЧ\x22 (Quality) button. Holding down both \x22ПС\x22 and \x22ПФ\x22 together\x0Aswitches the device into hexadecimal dump mode, printing raw data received from\x0Athe computer.\x0A\x0AToday, the main issue with the \x22MS 6313\x22 is the carriage drive timing belt. Over\x0A35-plus years, the rubber belt has dried out and crumbled. Modern belts have a\x0Adifferent tooth pitch, forcing restorers to mill or 3D-print new pulleys.\x0A",},
 "photo":{
 dir:1,
@@ -10917,7 +10917,7 @@ items:{
 },
 "russian.txt":{
 name:"Электроника МС6313",
-params:"Год\x09≤1991",
+params:"Год\x091990",
 body:"«Электроника МС6313» — это советский 9-игольчатый матричный принтер, \x0Aразработанный в смоленском ОКБ «Меркурий» (отсюда и название фирменного\x0Aвстроенного шрифта — Mercury) и выпускавшийся на заводах «Кентавр» и\x0A«Диффузион». Серийное производство длилось недолго — примерно с 1990 по 1992\x0Aгод, после чего выпуск свернули на фоне распада СССР. Тем не менее принтер еще\x0Aминимум 15 лет пользовался спросом и исправно работал в домах пользователей, в\x0Aтом числе и у меня.\x0A\x0AПринтер подключается к компьютеру через порты LPT/Centronics/ИРПР-М или \x0ACOM/RS-232/«Стык С2». Он работает по протоколу Epson и полностью совместим с\x0AEpson LX-800 (ранние прошивки использовали систему команд принтера «Электроника\x0AМС 6307»). Благодаря этому устройство без проблем подключалось к большинству\x0Aкомпьютеров и программ без поиска редких драйверов.\x0A\x0AУстройство умеет печатать несколькими встроенными шрифтами, позволяет загружать\x0Aпользовательские шрифты, поддерживает курсив, подчеркивание и жирный шрифт\x0A(реализуется двойным проходом головки), а также позволяет сжимать или\x0Aрастягивать текст в диапазоне от 40 до 160 символов в строке. Само собой, \x0Aпринтер может печатать графику. Разрешение печати составляет от 60×72 до 240×216\x0Aточек на дюйм.\x0A\x0AВ ПЗУ зашиты программы тестирования. Если во время включения принтера зажать на\x0Aпанели управления кнопку «ГОТ», «ПС» или «ПФ», принтер начнет бесконечно\x0Aпечатать различные тестовые последовательности. Можно переключать черновой и\x0Aкачественный режимы печати клавишей «КАЧ» прямо во время теста. Если же зажать \x0Aвместе «ПС» и «ПФ», устройство перейдет в режим печати шестнадцатеричного\x0Aдампа данных, поступающих от компьютера.\x0A\x0AСегодня главная проблема «МС 6313» — зубчатый ремень привода каретки. За 35 \x0Aс лишним лет резиновый ремень высох и рассыпался. Современные ремни имеют\x0Aдругой шаг зуба, поэтому реставраторам приходится фрезеровать или печатать на\x0A3D-принтере новые шкивы.\x0A",},
 "doc":{
 dir:1,
@@ -17568,9 +17568,9 @@ synced:{
 dir:1,
 items:{
 "english.txt":{
-name:"Spectr-001",
-params:"Year\x09≤1991\x0ARAM\x0932 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 1.7 MHz\x0AText\x0964x25x2\x0AGraph\x09128x62x2\x0AGroup\x09Radio-86RK",
-body:"This is a standard \x22Radio 86RK\x22 computer. This is a computer with very modest\x0Acapabilities. It hasn't graphics, only black and white text mode with no\x0Alowercase letters. The keyboard is terrible.\x0A\x0A",},
+name:"Spektr-001",
+params:"Year\x091990\x0ARAM\x0932 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 1.7 MHz\x0AText\x0964x25x2, 64x31x2\x0AGraphics\x09128x62x2\x0AGroup\x09Radio-86RK",
+body:"Spektr-001 is a standard Radio-86RK computer with the modest capabilities\x0Atypical of this platform. There is no hardware graphics here—only a\x0Ablack-and-white text mode without lowercase letters is supported. Its keyboard\x0Ais terrible.\x0A\x0A",},
 "photo":{
 dir:1,
 items:{
@@ -17593,8 +17593,8 @@ items:{
 },
 "russian.txt":{
 name:"Спектр-001",
-params:"Год\x09≤1991\x0AОЗУ\x0932 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 1.7 МГц\x0AТекст\x0964x25x2\x0AГрафика\x09128x62x2\x0AГруппа\x09Радио-86РК",
-body:"Это обычный Радио-86РК компьютер, то есть компьютер с очень скромными\x0Aвозможностями. Графики нет, только черно-белый текстовый режим без строчных\x0Aбукв. Клавиатура ужасна.\x0A",},
+params:"Год\x091990\x0AОЗУ\x0932 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 1.7 МГц\x0AТекст\x0964x25x2, 64x31x2\x0AГрафика\x09128x62x2\x0AГруппа\x09Радио-86РК",
+body:"«Спектр-001» — это обычный компьютер «Радио-86РК» со стандартными для этой\x0Aплатформы скромными возможностями. Аппаратной графики здесь нет — поддерживается\x0Aтолько чёрно-белый текстовый режим без строчных букв. Клавиатура у него\x0Aужасная.\x0A\x0A",},
 "firmware":{
 dir:1,
 items:{
@@ -20060,9 +20060,9 @@ items:{
 dir:1,
 items:{
 "english.txt":{
-name:"Micro 88",
-params:"Year\x09≤1989\x0ARAM\x0932 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 1.7 MHz\x0AText\x0964x25x2\x0AGraph\x09128x62x2\x0AGroup\x09Radio-86RK",
-body:"This is a standard \x22Radio 86RK\x22 computer. This is a computer with very modest\x0Acapabilities. It hasn't graphics, only black and white text mode with no\x0Alowercase letters. But here is how it is qualitatively assembled, one feast for\x0Athe eyes.\x0A",},
+name:"Mikro-88",
+params:"Year\x091989\x0ARAM\x0932 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 1.7 MHz\x0AText\x0964x25x2, 64x31x2\x0AGraph\x09128x62x2\x0AGroup\x09Radio-86RK",
+body:"Mikro-88 is a standard Radio-86RK computer with the modest capabilities typical\x0Aof this platform. There is no hardware graphics here—only a black-and-white text\x0Amode without lowercase letters is supported. However, how cleanly this computer\x0Ais built is a sight to behold.\x0A\x0A",},
 "photo":{
 dir:1,
 items:{
@@ -20084,9 +20084,9 @@ items:{
 },
 },
 "russian.txt":{
-name:"Микро 88",
-params:"Год\x09≤1989\x0AОЗУ\x0932 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 1.7 МГц\x0AТекст\x0964x25x2\x0AГрафика\x09128x62x2\x0AГруппа\x09Радио-86РК",
-body:"Это обычный Радио-86РК компьютер, то есть компьютер с очень скромными\x0Aвозможностями. Графики нет, только черно-белый текстовый режим без строчных\x0Aбукв. Но вот как он качественно собран, одно загляденье.\x0A",},
+name:"Микро-88",
+params:"Год\x091989\x0AОЗУ\x0932 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 1.7 МГц\x0AТекст\x0964x25x2, 64x31x2\x0AГрафика\x09128x62x2\x0AГруппа\x09Радио-86РК",
+body:"«Микро-88» — это обычный компьютер «Радио-86РК» со стандартными для этой\x0Aплатформы скромными возможностями. Аппаратной графики здесь нет — поддерживается\x0Aтолько чёрно-белый текстовый режим без строчных букв. Но то, как качественно\x0Aкомпьютер собран, — одно загляденье.\x0A\x0A",},
 },
 },
 "Scorpion_ZS_256_Turbo":{
