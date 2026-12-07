@@ -23,14 +23,14 @@ a:hover {
 }
 #main > div {
     width: 100%;
-    max-width: 1310px;
+    max-width: 1280px;
     min-height: 100vh;
     margin: 0 auto;
-    box-shadow: 0 0 10pt rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
     background: white;
-    padding-left: 16pt;
-    padding-right: 16pt;
-    padding-bottom: 24pt;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 24px;
     box-sizing: border-box;
 }
 .border {
@@ -38,23 +38,18 @@ a:hover {
     text-align: center;
     vertical-align: middle;
     cursor: pointer;
-    margin: 6pt;
+    margin: 6px;
     border-radius: 8px;
     background: #EEE;
     overflow: hidden;
-}
-.border > div {
-    display: block;
-    margin-bottom: 4pt;
-    border-radius: 8px;
 }
 /* Headers */
 .h1, .h2, h2 {
     font-size: 1.5em;
     font-weight: normal;
-    margin-left: -16pt;
-    margin-right: -16pt;
-    margin-bottom: 16pt;
+    margin-left: -16px;
+    margin-right: -16px;
+    margin-bottom: 16px;
     color: white;
     background: #0072c6;
     background-image: linear-gradient(0, #006cbc, #0072c6);
