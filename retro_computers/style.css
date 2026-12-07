@@ -75,14 +75,14 @@ a:hover {
 }
 .h1_right > div{
     margin-left: auto;
-
     color: transparent;
-    background-image: linear-gradient(0, #888, #fff, #fff);
+    background-image: linear-gradient(0, #aaa, #fff, #fff);
     -webkit-background-clip: text;
     background-clip: text;
 }
 .h1_right > div > a {
     padding-left: 8px;
+    color: transparent;
     background-image: linear-gradient(0, #fc8, #fff);
     -webkit-background-clip: text;
     background-clip: text;
