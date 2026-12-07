@@ -18375,7 +18375,7 @@ dir:1,
 items:{
 "english.txt":{
 name:"Micro 80",
-params:"Year\x091983\x0ARAM\x0964 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 2.5 MHz\x0AText\x0964x32 16 colors",
+params:"Year\x091983\x0ARAM\x0964 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 2.5 MHz\x0AText\x0964x32x16",
 body:"TODO\x0A",},
 "standard_firmware_1989":{
 dir:1,
@@ -18495,7 +18495,7 @@ items:{
 },
 "russian.txt":{
 name:"Микро 80",
-params:"Год\x091983\x0AОЗУ\x0964 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 2.5 МГц\x0AТекст\x0964x32 16 цветов",
+params:"Год\x091983\x0AОЗУ\x0964 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 2.5 МГц\x0AТекст\x0964x32x16",
 body:"TODO",},
 "standard_firmware_1983":{
 dir:1,
