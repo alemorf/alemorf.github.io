@@ -20351,8 +20351,8 @@ dir:1,
 items:{
 "english.txt":{
 name:"Pentagon 128",
-params:"Year\x091991\x0ARAM\x09128 KB\x0AROM\x0932 KB\x0ACPU\x09Z80 3.5 MHz\x0AGraph\x09256x192x15\x0ASound\x09AY-3-8910\x0AIn ROM\x09Basic\x0AGroup\x09ZX Spectrum",
-body:"TODO\x0A",},
+params:"Year\x091991\x0ARAM\x09128 KB\x0AROM\x0932 KB\x0ACPU\x09Z80 3.5 MHz\x0AGraph\x09256x192x15\x0ASound\x09AY-3-8910\x0AIn ROM\x09Basic, TR-DOS\x0AGroup\x09ZX Spectrum",
+body:"The \x22Pentagon 128\x22 became the de facto standard for ZX Spectrum-compatible\x0Acomputers across the USSR and the CIS. Virtually all local games and demoscene\x0Aproductions were—and still are—written either for the \x22ZX Spectrum 48K\x22 or the\x0A\x22Pentagon 128.\x22\x0A\x0AAt least, that is what I was told by developers who continue writing software\x0Afor this machine in the 2020s. Nowadays, people also develop for more modern\x0ASpectrum compatibles, such as the Russian \x22ZX Evolution\x22 or the foreign \x22ZX\x0ASpectrum Next\x22—so the choice is yours.\x0A\x0AThe \x22Pentagon 128\x22 can do everything the original ZX Spectrum 128 could, while\x0Aalso featuring a built-in Beta Disk Interface floppy controller and running\x0Aslightly faster than the original.\x0A\x0AEarly board revisions of the \x22Pentagon 128\x22 had no dedicated spot for the\x0AAY-3-8910 sound chip, requiring a separate daughterboard. On my 2017 reproduction\x0APCB, however, the sound synthesizer is integrated right onto the mainboard.\x0A\x0AThere was never a standardized case for the \x22Pentagon 128\x22—it was usually just\x0Aan arbitrary box hiding the horror inside, making it impossible to identify\x0Afrom the outside. You recognize a \x22Pentagon 128\x22 not by its case or keyboard,\x0Abut by its printed circuit board.\x0A\x0AIn my personal opinion, the \x22Pentagon 128\x22 is the logical culmination of Soviet\x0ADIY home computers: \x22Micro 80,\x22 \x22Radio-86RK,\x22 \x22Specialist,\x22 \x22Orion 128,\x22\x0A\x22Leningrad,\x22 and \x22Pentagon 128.\x22\x0A\x0AI consider this board the best-looking one because it uses SMD decoupling\x0Acapacitors mounted on the underside. From the top, the PCB looks completely\x0Aauthentic—the capacitors don't clutter the view, remain invisible, and cannot\x0Ashort anything out.\x0A\x0A",},
 "photo":{
 dir:1,
 items:{
@@ -20362,9 +20362,9 @@ items:{
 },
 },
 "russian.txt":{
-name:"Пентагон 128 (Pentagon 128)",
-params:"Год\x091991\x0AОЗУ\x09128 КБ\x0AПЗУ\x0932 КБ\x0AПроц\x09Z80 3.5 МГц\x0AГрафика\x09256x192x15\x0AЗвук\x09AY-3-8910\x0AВ ПЗУ\x09Бейсик\x0AГруппа\x09ZX Spectrum",
-body:"Компьютер Пентагон 128 это стандарт ZX Spectrum совместимых компьютеров в СССР\x0Aи СНГ. Все игры и демо-программы в СССР или СНГ писались и пишутся либо для\x0Aкомпьютера \x22ZX Spectrum 48К\x22, либо для компьютера \x22Пентагон 128\x22.\x0A\x0AТак мне сказали люди, которые и в 2020-х годах продолжают писать программы для\x0Aэтого компьютера. Но где то пишут программы и для более современных ZX Spectrum\x0Aсовместимых компьютеров, например русского ZX Evolution или иностранного ZX\x0ASpectrum Next. Поэтому решать вам.\x0A\x0AКомпьютер Пентагон 128 умеет все, что умеет оригинальный компьютер ZX Spectrum\x0A128. Только в него еще встроен контроллер дисковода Beta Disk Interface и он\x0Aнемного быстрее оригинального компьютера.\x0A\x0AНа первых версиях плат компьютеров Пентагон 128 не было места под звуковой\x0Aсинтезатор AY-3-8910. Он устанавливался на отдельную плату. В моей новодельной\x0Aплате 2017 года этот звуковой синтезатор уже впаян в основную плату.\x0A\x0AКакого то определенного корпуса у компьютера Пентагон 128 не было. Была какая\x0Aто коробка закрывающая ужас внутри. Но в этой коробке никто узнать Пентагон не\x0Aмог. Компьютер Пентагон 128 узнают не по корпусу и не по клавиатуре, а по\x0Aпечатной плате.\x0A\x0AПо моему личному мнению, компьютер \x22Пентагон 128\x22 можно рассматривать как\x0Aпродолжение радиолюбительских компьютеров для самостоятельной сборки: Микро-80,\x0AРадио-86РК, Специалист, Орион 128, Ленинград, Пентагон 128.\x0A\x0AЯ считаю эту плату самой красивой потому что в качестве блокировочных\x0Aконденсаторов использованы SMD. И установлены они с обратной стороны платы.\x0AСверху плата выглядит максимально аутентично. Конденсаторы не мешают любоваться\x0Aплатой. Их не видно и они никуда не могут замкнуть.\x0A\x0A",},
+name:"Пентагон 128",
+params:"Год\x091991\x0AОЗУ\x09128 КБ\x0AПЗУ\x0932 КБ\x0AПроц\x09Z80 3.5 МГц\x0AГрафика\x09256x192x15\x0AЗвук\x09AY-3-8910\x0AВ ПЗУ\x09Бейсик, TR-DOS\x0AГруппа\x09ZX Spectrum",
+body:"«Пентагон 128» — это фактический стандарт ZX Spectrum-совместимых компьютеров в\x0AСССР и СНГ. Практически все игры и демо-программы у нас писались и до сих пор\x0Aпишутся либо под «ZX Spectrum 48К», либо под «Пентагон 128».\x0A\x0AТак мне сказали люди, которые и в 2020-х годах продолжают создавать софт для\x0Aэтой машины. Впрочем, сейчас пишут программы и для более современных клонов —\x0Aнапример, для отечественного «ZX Evolution» или зарубежного «ZX Spectrum Next»,\x0Aтак что выбор за вами.\x0A\x0A«Пентагон 128» умеет всё то же, что и оригинальный ZX Spectrum 128, но вдобавок\x0Aоснащён встроенным контроллером дисковода Beta Disk Interface и работает\x0Aнемного быстрее оригинала.\x0A\x0AНа ранних версиях плат «Пентагон 128» не было места под музыкальный\x0Aсопроцессор AY-3-8910 — его приходилось ставить на отдельную плату. В моей\x0Aноводельной ревизии 2017 года этот звуковой чип уже разведён прямо на основной\x0Aплате.\x0A\x0AКакого-то единого корпуса у «Пентагона 128» не существовало — обычно это была\x0Aпросто коробка, закрывающая ужас внутри, по которой опознать модель было \x0Aневозможно. «Пентагон 128» узнают не по корпусу и не по клавиатуре, а по\x0Aпечатной плате.\x0A\x0AНа мой взгляд, «Пентагон 128» можно считать закономерным продолжением линейки\x0Aрадиолюбительских компьютеров для самостоятельной сборки: «Микро-80»,\x0A«Радио-86РК», «Специалист», «Орион 128», «Ленинград», «Пентагон 128».\x0A\x0AЯ считаю эту плату самой красивой, потому что в качестве блокировочных\x0Aконденсаторов в ней применены SMD-компоненты, распаянные с обратной стороны.\x0AСверху плата выглядит максимально аутентично: конденсаторы не портят вид, их не\x0Aвидно, и они никуда не могут замкнуть.\x0A\x0A",},
 "firmware":{
 dir:1,
 items:{
@@ -20699,7 +20699,7 @@ links:{
 "ПК8002 Эльф":"PK8002_Elf",
 "ПК8010 Корвет":"PK8010_Korvet",
 "Партнёр 01.01":"Partner_01_01",
-"Пентагон 128 (Pentagon 128)":"Pentagon_128",
+"Пентагон 128":"Pentagon_128",
 "Пионер":"Pioner",
 "Поиск":"Poisk",
 "Правец 8D":"Pravetz_8D",
