@@ -97,4 +97,6 @@ p {
 .ul:before {
     content: "• ";
 }
-
+p a {
+    color: #0072c6;
+}

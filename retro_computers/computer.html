@@ -84,7 +84,6 @@ function MakeArticles(container) {
         for (let i in comp.synced) {
             const p = document.createElement("p");
             const a = document.createElement("a");
-            a.className = "link";
             a.href = i;
             a.textContent = comp.synced[i] + "↗";
             p.appendChild(a);
@@ -93,10 +92,24 @@ function MakeArticles(container) {
     }
 }
 
-const main_html = descr_file.body.split("\n***").join('</p><div class="h2">')
+function ReplaceQuotes(text, regexp) {
+    if (!comps.links)
+        return text;
+    return text.replace(new RegExp(regexp, "g"), (match, inner) => {
+        const target = comps.links[inner.replace(/\s+/g, " ").trim().replace(/\.$/, "")];
+        if (target && target !== arg)
+            return "<a href='?id=" + encodeURIComponent(target) + "'>" + match + "</a>";
+        return match;
+    });
+}
+
+let main_html = descr_file.body.split("\n***").join('</p><div class="h2">')
                                  .split("***\n").join('</div><p>')
                                  .split("\n*").join('</p><p class="ul">')
                                  .split("\n\n").join("</p><p>");
+
+main_html = ReplaceQuotes(main_html, "«([^»]+)»");
+main_html = ReplaceQuotes(main_html, '"([^"]+)"');
 
 const bodyWrapper = document.createElement("div");
 bodyWrapper.innerHTML = "<p>" + main_html + "</p>";

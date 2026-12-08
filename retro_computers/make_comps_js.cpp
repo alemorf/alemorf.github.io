@@ -92,6 +92,7 @@ public:
 
 private:
     std::string out;
+    std::map<std::string, std::string> comp_names;
 
     void MakeLevel(uint32_t deep, std::string upPath, std::string relPath, bool photo_dir);
 };
@@ -104,6 +105,14 @@ void MakeCompsJsState::Start() {
     out = "const comps={\n";
     out += "dir:1,\n";
     MakeLevel(0, retro_computers_repository_path, "", false);
+    out += "links:{\n";
+    for (const auto& i : comp_names) {
+        out += QuoteJs(i.first);
+        out += ":";
+        out += QuoteJs(i.second);
+        out += ",\n";
+    }
+    out += "},\n";
     out += "};\n";
 
     FsTools::SaveFile(output_file_name, out);
@@ -319,7 +328,10 @@ void MakeCompsJsState::MakeLevel(uint32_t deep, std::string upPath, std::string 
                     throw std::runtime_error("Incorrect file " + full_path);
                 }
                 out += "\nname:";
-                out += QuoteJs(text.substr(0, a));
+                const std::string comp_title = text.substr(0, a);
+                if (relPath.size() > 1)
+                    comp_names[comp_title] = relPath.substr(0, relPath.size() - 1); // Remove /
+                out += QuoteJs(comp_title);
                 out += ",";
                 out += "\nparams:";
                 out += QuoteJs(text.substr(a + 2, b - a - 2));
