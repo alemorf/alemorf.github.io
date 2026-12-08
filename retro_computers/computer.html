@@ -92,14 +92,17 @@ function MakeArticles(container) {
     }
 }
 
+let replace_quotes_array = {};
+
 function ReplaceQuotes(text, regexp) {
     if (!comps.links)
         return text;
     return text.replace(new RegExp(regexp, "g"), (match, inner) => {
         const target = comps.links[inner.replace(/\s+/g, " ").trim().replace(/\.$/, "")];
-        if (target && target !== arg)
-            return "<a href='?id=" + encodeURIComponent(target) + "'>" + match + "</a>";
-        return match;
+        if (!target || target === arg || replace_quotes_array[target])
+            return match;
+        replace_quotes_array[target] = 1;
+        return "<a href='?id=" + encodeURIComponent(target) + "'>" + match + "</a>";
     });
 }
 
