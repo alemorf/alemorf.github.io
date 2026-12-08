@@ -2622,7 +2622,7 @@ dir:1,
 items:{
 "english.txt":{
 name:"Krista 2",
-params:"Year\x09≤1990\x0ARAM\x0964 KB\x0AROM\x090.5 KB\x0ACPU\x09K580VM80A 2.5 MHz\x0AGraph\x091024x256x2, 512x256x4, 256x256x16\x0ASound\x09K580VI53 x3\x0AGroup\x09Vector 06C",
+params:"Year\x09≤1990\x0ARAM\x0964 KB\x0AROM\x090.5 KB\x0ACPU\x09K580VM80A 2.5 MHz\x0AGraph\x091024x256x2, 512x256x4, 256x256x16\x0ASound\x09K580VI53 3 channels\x0AGroup\x09Vector 06C",
 body:"Krista 2 is a Soviet home computer. This computer is partially compatible with\x0Athe Vector 06C computer. Unlike the Vector 06C computer, the Krista 2 computer\x0Adoes not have a palette, 16 colors are fixed, the processor speed is lower, the\x0Atape recording format is different. Krista has very few own programs.\x0A",},
 "utils":{
 dir:1,
@@ -2665,7 +2665,7 @@ items:{
 },
 "russian.txt":{
 name:"Криста 2",
-params:"Год\x09≤1990\x0AОЗУ\x0964 КБ\x0AПЗУ\x090.5 КБ\x0AПроц\x09К580ВМ80А 2.5 МГц\x0AГрафика\x091024x256x2, 512x256x4, 256x256x16\x0AЗвук\x09К580ВИ53 x3\x0AГруппа\x09Вектор 06Ц",
+params:"Год\x09≤1990\x0AОЗУ\x0964 КБ\x0AПЗУ\x090.5 КБ\x0AПроц\x09К580ВМ80А 2.5 МГц\x0AГрафика\x091024x256x2, 512x256x4, 256x256x16\x0AЗвук\x09К580ВИ53 3 канала\x0AГруппа\x09Вектор 06Ц",
 body:"Криста 2 это советский домашний компьютер. Этот компьютер частично совместим с\x0Aкомпьютером Вектор 06Ц. В отличии от компьютера Вектор 06Ц в компьютере Криста 2\x0Aнет палитры, 16 цветов фиксированные, скорость процессора ниже, формат записи на\x0Aмагнитофонную ленту отличается. Своих программ у Кристы очень мало.\x0A",},
 "software":{
 dir:1,
@@ -8709,7 +8709,7 @@ dir:1,
 items:{
 "english.txt":{
 name:"Vector Start",
-params:"Year\x091987\x0ARAM\x0964 KB\x0AROM\x098 KB\x0ACPU\x09K580VM80A, 2.5 MHz\x0AGraph\x09512×256×4, 256×256×16\x0ASound\x09K580VI53 ×3\x0AGroup\x09Vector 06C",
+params:"Year\x091987\x0ARAM\x0964 KB\x0AROM\x098 KB\x0ACPU\x09K580VM80A, 2.5 MHz\x0AGraph\x09512×256×4, 256×256×16\x0ASound\x09K580VI53 3 channels\x0AGroup\x09Vector 06C",
 body:"The Vector Start is a Soviet home computer, partially compatible with the\x0AVector 06C. Unlike the Vector 06C, the Vector Start has no programmable\x0Apalette — it uses 16 fixed colors, features a lower CPU speed, and employs\x0Aa different format for recording data to magnetic tape. There are very few\x0Aprograms specifically written for the Vector Start.\x0A\x0AThe main reason for incompatibility with the Vector 06C is that the I/O\x0Aport address used to set the palette on the Vector 06C matches the RAM/ROM\x0Aselection address on the Vector Start. A program designed for the Vector 06C,\x0Awhen run on the Vector Start, disables itself from the address space instead\x0Aof setting the palette.\x0A\x0AHow to load BASIC programs? Load BASIC‑1200 and enter the MLOAD command\x0Awithout quotes or a program name. During loading, color bars should scroll\x0Aalong the screen border.\x0A\x0ATo run the game “Udavchik”, set the BASIC buffer boundary to 5000h in the\x0Amonitor before loading BASIC‑1200 (the default is 4500h). You cannot launch\x0A“Udavchik” from the BASIC‑1200 stored in the ROM of the “Signal” computer.\x0A\x0A",},
 "photo":{
 dir:1,
@@ -8731,7 +8731,7 @@ items:{
 },
 "russian.txt":{
 name:"Вектор Старт",
-params:"Год\x091987\x0AОЗУ\x0964 КБ\x0AПЗУ\x098 КБ\x0AПроц\x09К580ВМ80А, 2.5 МГц\x0AГрафика\x09512×256×4, 256×256×16\x0AЗвук\x09К580ВИ53 ×3\x0AГруппа\x09Вектор 06Ц",
+params:"Год\x091987\x0AОЗУ\x0964 КБ\x0AПЗУ\x098 КБ\x0AПроц\x09К580ВМ80А, 2.5 МГц\x0AГрафика\x09512×256×4, 256×256×16\x0AЗвук\x09К580ВИ53 3 канала\x0AГруппа\x09Вектор 06Ц",
 body:"«Вектор Старт» — советский домашний компьютер, частично совместимый с\x0Aкомпьютером «Вектор 06Ц». В отличие от «Вектора 06Ц» у «Вектора Старт»\x0Aнет палитры — 16 цветов фиксированные, ниже скорость процессора,\x0Aотличается формат записи на магнитофонную ленту. Своих программ у\x0A«Вектора Старт» очень мало.\x0A\x0AГлавная причина несовместимости с «Вектором 06Ц» в том, что адрес порта\x0Aввода-вывода для установки палитры у «Вектора 06Ц» совпадает с адресом\x0Aвыбора ОЗУ/ПЗУ у «Вектора Старт». Программа для «Вектора 06Ц», запущенная\x0Aна «Векторе Старт», вместо установки палитры отключает себя от адресного\x0Aпространства.\x0A\x0AКак загружать Бейсик-программы? Нужно загрузить Бейсик-1200 и ввести\x0Aкоманду MLOAD без кавычек и имени программы. Во время загрузки по бордюру\x0Aэкрана должны бежать цветные полосы.\x0A\x0AДля запуска игры «Удавчик» нужно перед загрузкой Бейсика-1200 в мониторе\x0Aсделать #5000, то есть установить границу буфера Бейсика равной 5000h (по\x0Aумолчанию она 4500h). Запустить «Удавчик» из Бейсика-1200, записанного в\x0AПЗУ компьютера «Сигнал», не удастся.\x0A\x0A",},
 "software":{
 dir:1,
