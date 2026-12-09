@@ -2622,8 +2622,8 @@ dir:1,
 items:{
 "english.txt":{
 name:"Krista 2",
-params:"Year\x09≤1990\x0ARAM\x0964 KB\x0AROM\x090.5 KB\x0ACPU\x09K580VM80A 2.5 MHz\x0AGraph\x091024x256x2, 512x256x4, 256x256x16\x0ASound\x09K580VI53 3 channels\x0AGroup\x09Vector 06C",
-body:"Krista 2 is a Soviet home computer. This computer is partially compatible with\x0Athe Vector 06C computer. Unlike the Vector 06C computer, the Krista 2 computer\x0Adoes not have a palette, 16 colors are fixed, the processor speed is lower, the\x0Atape recording format is different. Krista has very few own programs.\x0A",},
+params:"Year\x091989\x0ARAM\x0964 KB\x0AROM\x090.5 KB\x0ACPU\x09K580VM80A 2.5 MHz\x0AGraph\x091024x256x2, 512x256x4, 256x256x16\x0ASound\x09K580VI53 3 channels\x0AGroup\x09Vector 06C",
+body:"\x22Krista 2\x22 is a Soviet home computer partially compatible with the \x22Vector 06C.\x22\x0AUnlike the \x22Vector 06C,\x22 the \x22Krista 2\x22 lacks a programmable palette—its 16\x0Acolors are fixed—its CPU runs slower, and it uses a different format for\x0Arecording data to magnetic tape. There are very few programs specifically\x0Awritten for the \x22Krista 2.\x22 In terms of circuitry and software, it is much\x0Acloser to the \x22Vector Start.\x22\x0A\x0AThe computer was designed and manufactured in Ulyanovsk (at the Ulyanovsk Radio\x0ALamp Plant) starting around 1989–1990.\x0A\x0AIn addition to the standard \x22Vector 06C\x22 modes of 256×256 in 16 colors and\x0A512×256 in 4 colors, the \x22Krista 2\x22 supports an ultra-high monochrome\x0Aresolution of 1024×256 in 2 colors—one of the highest horizontal resolutions\x0Aamong all Soviet 8-bit machines. This mode allows character shapes to be\x0Arendered much more smoothly.\x0A\x0A",},
 "utils":{
 dir:1,
 items:{
@@ -2665,8 +2665,8 @@ items:{
 },
 "russian.txt":{
 name:"Криста 2",
-params:"Год\x09≤1990\x0AОЗУ\x0964 КБ\x0AПЗУ\x090.5 КБ\x0AПроц\x09К580ВМ80А 2.5 МГц\x0AГрафика\x091024x256x2, 512x256x4, 256x256x16\x0AЗвук\x09К580ВИ53 3 канала\x0AГруппа\x09Вектор 06Ц",
-body:"Криста 2 это советский домашний компьютер. Этот компьютер частично совместим с\x0Aкомпьютером Вектор 06Ц. В отличии от компьютера Вектор 06Ц в компьютере Криста 2\x0Aнет палитры, 16 цветов фиксированные, скорость процессора ниже, формат записи на\x0Aмагнитофонную ленту отличается. Своих программ у Кристы очень мало.\x0A",},
+params:"Год\x091989\x0AОЗУ\x0964 КБ\x0AПЗУ\x090.5 КБ\x0AПроц\x09К580ВМ80А 2.5 МГц\x0AГрафика\x091024x256x2, 512x256x4, 256x256x16\x0AЗвук\x09К580ВИ53 3 канала\x0AГруппа\x09Вектор 06Ц",
+body:"«Криста 2» — это советский домашний компьютер, частично совместимый с\x0Aкомпьютером «Вектор 06Ц». В отличие от «Вектора 06Ц», в «Кристе 2» нет\x0Aпрограммируемой палитры — 16 цветов фиксированные, скорость процессора ниже, а\x0Aформат записи на магнитофонную ленту отличается. Своих программ у «Кристы 2»\x0Aочень мало. Схемотехнически и программно она ближе к «Вектору Старт».\x0A\x0AКомпьютер разработан и выпускался в Ульяновске (Ульяновский радиоламповый\x0Aзавод) ориентировочно с 1989–1990 годов.\x0A\x0AПомимо стандартных для «Вектора 06Ц» режимов 256×256 16 цветов и 512×256 4\x0Aцвета, «Криста 2» поддерживает сверхвысокое монохромное разрешение 1024×256 2\x0Aцвета — это один из самых высоких показателей по горизонтали среди всех\x0Aсоветских 8-битных машин. Такой режим позволяет максимально сгладить контуры\x0Aсимволов.\x0A\x0A",},
 "software":{
 dir:1,
 items:{
