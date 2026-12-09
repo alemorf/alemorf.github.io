@@ -1,48 +1,61 @@
-// Copyright 17-Mar-2022 Alemorf, aleksey.f.morozov@yandex.ru
+// Copyright 9-Dec-2026 Alemorf, aleksey.f.morozov@yandex.ru
+// AS IS
 
-#include <dirent.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <unistd.h>
-
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <map>
 #include <string>
+#include <string_view>
+#include <vector>
+#include <cstdint>
+#include <stdexcept>
+#include <fstream>
+#include <sstream>
 
-#include "fs_tools.h"
+namespace fs = std::filesystem;
 
-static void RecursiveMkdir(const std::string& path) {
-    size_t s = 0;
-    for (;;) {
-        s = path.find('/', s);
-        const auto name = (s == std::string::npos) ? path : path.substr(0, s);
-        if (!name.empty()) {
-            if (mkdir(name.c_str(), 0777) != 0) {
-                if (errno != EEXIST) {
-                    throw std::runtime_error("Failed to create directory " + name + ", errno " + std::to_string(errno));
-                }
-            }
-        }
-        if (s == std::string::npos) {
-            break;
-        }
-        s++;
-    }
+typedef std::vector<std::pair<std::string, std::string>> Articles;
+
+class MakeCompsJsState {
+public:
+    static constexpr auto output_file_name = "comps.js";
+    static constexpr auto retro_computers_repository_path = "../../retro_computers";
+
+    void Start();
+
+private:
+    std::string out;
+    std::map<std::string, std::string> comp_names;
+
+    void MakeLevel(uint32_t deep, const fs::path &upPath, const fs::path &relPath, bool photo_dir);
+};
+
+static std::string LoadFile(const fs::path &file_name) {
+    std::ifstream file(file_name, std::ios::binary);
+    if (!file)
+        throw std::runtime_error("Can't open file " + file_name.generic_string());
+    std::ostringstream ss;
+    ss << file.rdbuf();
+    if (file.bad())
+        throw std::runtime_error("Can't read file " + file_name.generic_string());
+    return ss.str();
 }
 
-static std::string QuoteJs(const std::string& source) {
-    static const char* abc = "0123456789ABCDEF";
+static void SaveFile(const fs::path &file_name, std::string_view data) {
+    std::ofstream file(file_name, std::ios::binary);
+    if (!file || !file.write(data.data(), static_cast<std::streamsize>(data.size())))
+        throw std::runtime_error("Can't write file " + file_name.generic_string());
+}
+
+static std::string QuoteJs(const std::string &source) {
+    static const char abc[] = "0123456789ABCDEF";
     std::string out;
     out.reserve(source.size() * 4 + 2);
-    out += "\"";
+    out += '"';
     for (auto c : source) {
-        uint8_t code = uint8_t(c);
-        if ((code < 32) || (c == '"')) {
+        const uint8_t code = static_cast<unsigned char>(c);
+        if (code < 32 || c == '"' || c == '\\') {
             out += "\\x";
             out += abc[code >> 4u];
             out += abc[code & 0x0Fu];
@@ -50,63 +63,19 @@ static std::string QuoteJs(const std::string& source) {
             out += c;
         }
     }
-    out += "\"";
+    out += '"';
     return out;
 }
 
-static std::string MakeJsPath(const std::string& path) {
-    size_t s1 = 0;
-    std::string result = "comps";
-    for (;;) {
-        auto s = path.find('/', s1);
-        const auto name = (s == std::string::npos) ? path.substr(s1) : path.substr(s1, s - s1);
-        if (!name.empty()) {
-           result += ".items[" + QuoteJs(name) + "]";
-        }
-        if (s == std::string::npos) {
-            break;
-        }
-        s1 = s + 1;
-    }
-    return result;
-}
-
-static std::string GetFileExtension(const std::string& name) {
-    auto pos_1 = name.rfind('.');
-    const auto pos_2 = name.rfind('/');
-    if (pos_2 != std::string::npos && pos_1 < pos_2) {
-        pos_1 = std::string::npos;
-    }
-    return (pos_1 != std::string::npos) ? name.substr(pos_1 + 1) : "";
-}
-
-static void GetFileStat(const std::string& file_name, struct stat* out) {
-    if (lstat(file_name.c_str(), out) == -1) {
-        throw std::runtime_error("Failed to execute lstat(" + file_name + ")");
-    }
-}
-
-class MakeCompsJsState {
-public:
-    void Start();
-
-private:
-    std::string out;
-    std::map<std::string, std::string> comp_names;
-
-    void MakeLevel(uint32_t deep, std::string upPath, std::string relPath, bool photo_dir);
-};
-
 void MakeCompsJsState::Start() {
-    static const auto output_file_name = "comps.js";
-    static const auto retro_computers_repository_path = "../../retro_computers";
     std::cout << "Make " << output_file_name << std::endl;
 
+    out.reserve(1024 * 1024);
     out = "const comps={\n";
     out += "dir:1,\n";
     MakeLevel(0, retro_computers_repository_path, "", false);
     out += "links:{\n";
-    for (const auto& i : comp_names) {
+    for (const auto &i : comp_names) {
         out += QuoteJs(i.first);
         out += ":";
         out += QuoteJs(i.second);
@@ -115,222 +84,142 @@ void MakeCompsJsState::Start() {
     out += "},\n";
     out += "};\n";
 
-    FsTools::SaveFile(output_file_name, out);
+    SaveFile(output_file_name, out);
 }
 
-static void RemoveFile(const std::string& name) {
-    if (unlink(name.c_str()) != 0) {
-        throw std::runtime_error("Failed to remove file " + name + ", errno " + std::to_string(errno));
-    }
+static std::string PrepareHtml(std::string html, const fs::path &to_name, const std::string &rel_path,
+                               Articles &articles) {
+    // Вырезать заголовок
+    static constexpr std::string_view open = "<h1>", close = "</h1>";
+    const auto p0 = html.find(open);
+    const auto p1 = (p0 != std::string::npos) ? html.find(close, p0 + open.size()) : std::string::npos;
+    if (p1 == std::string::npos || p1 == p0 + open.size())
+        throw std::runtime_error("No title in file " + to_name.generic_string());
+    std::string title = html.substr(p0 + open.size(), p1 - p0 - open.size());
+    html.erase(p0, p1 - p0 + close.size());
+
+    // Добавить в перечень статей
+    articles.emplace_back(to_name.generic_string(), title);
+
+    // Добавить стандартную шапку сайта
+    return "<!DOCTYPE html>\n"
+           "<html lang=\"ru\">\n"
+           "<head>\n"
+           "<link href=\"" +
+           rel_path +
+           "style.css\" rel=\"stylesheet\" type=\"text/css\">\n"
+           "<meta charset=\"utf-8\">\n"
+           "</head>\n"
+           "<body>\n"
+           "<script src=\"" +
+           rel_path +
+           "common.js\"></script>\n"
+           "<script>StartPage(" +
+           QuoteJs(title) + ")</script>\n" + html;
 }
 
-static void RemoveDir(const std::string& dir_name) {
-    FsTools::FindFiles dir(dir_name.c_str());
-    while (dir.Next()) {
-        const std::string name = dir.Item()->d_name;
-        if ((name == ".") && (name == "..")) {
-            continue;
-        }
-        if ((dir.Item()->d_type & DT_DIR) != 0) {
-            RemoveDir(dir_name + "/" + name);
+static void CopyAndPrepareHtmlFile(const fs::path &from_name, const fs::path &to_name, const std::string &rel_path,
+                                   Articles &articles, bool prepare_html = false) {
+    std::string content = LoadFile(from_name);
+
+    if (prepare_html)
+        content = PrepareHtml(std::move(content), to_name, rel_path, articles);
+
+    std::error_code ec;
+    const auto status = fs::symlink_status(to_name, ec);
+    if (!ec) {
+        if (fs::is_directory(status)) {
+            fs::remove_all(to_name);
         } else {
-            RemoveFile(dir_name + "/" + name);
+            // Лишний раз не копируем
+            std::string existing = LoadFile(to_name);
+            if (existing == content)
+                return;
         }
     }
-    if (rmdir(dir_name.c_str()) != 0) {
-        throw std::runtime_error("Failed to remove file " + dir_name + ", errno " + std::to_string(errno));
+
+    std::cout << "Copy file " << to_name.generic_string() << std::endl;
+    SaveFile(to_name, content);
+}
+
+static void CopyAndPrepareHtmlDirectory(const fs::path &from, const fs::path &to, Articles &articles,
+                                        const std::string &rel_path = "../../") {
+    // Если на месте целевой папки лежит файл или симлинк, то удаляем
+    std::error_code ec;
+    const auto status = fs::symlink_status(to, ec);
+    if (!ec && !fs::is_directory(status))
+        fs::remove(to);
+
+    if (fs::create_directories(to))
+        std::cout << "Make dir " << to.generic_string() << std::endl;
+
+    for (const auto &entry : fs::directory_iterator(from)) {
+        const fs::path &src_path = entry.path();
+        const fs::path dst_path = to / src_path.filename();
+
+        if (entry.is_directory())
+            CopyAndPrepareHtmlDirectory(src_path, dst_path, articles, "../" + rel_path);
+        else
+            CopyAndPrepareHtmlFile(src_path, dst_path, rel_path, articles, src_path.filename() == "russian.html");
     }
 }
 
-static void Remove(const std::string& name) {
-    struct stat stat = {};
-    if (lstat(name.c_str(), &stat) == -1) {
-        throw std::runtime_error("Failed to execute lstat(" + name + ")");
-    }
-    if ((stat.st_mode & S_IFMT) == S_IFDIR) {
-        RemoveDir(name);
-    } else {
-        RemoveFile(name);
-    }
-}
+void MakeCompsJsState::MakeLevel(uint32_t deep, const fs::path &upPath, const fs::path &relPath, bool photo_dir) {
+    Articles articles;
 
-typedef std::vector<std::pair<std::string, std::string>> SyncedDirs;
-
-static void SyncFile(const std::string& from_name, const std::string& to_name, bool prepare_html = false, const char* rel_path = "../../", SyncedDirs* synced_dirs = nullptr) {
-    std::string from_file;
-    FsTools::LoadFile(from_name, SIZE_MAX, &from_file);
-    std::string to_file;
-
-    if (prepare_html) {
-        // Fin title
-        static const std::string s0("<h1>");
-        static const std::string s1("</h1>");
-        auto p0 = from_file.find(s0);
-        std::string title = "";
-        if (p0 != std::string::npos) {
-            auto p1 = from_file.find(s1, p0 + s0.size());
-            if (p1 != std::string::npos) {
-                title = from_file.substr(p0 + s0.size(), p1 - p0 - s0.size());
-                from_file.erase(p0, p1 - p0 + s1.size());
-            }
-        }
-        if (title.empty()) {
-            throw std::runtime_error("No title in file " + to_name);
-        }
-        
-        // TODO: Remove body, html, head        
-        if (synced_dirs != nullptr) {
-            synced_dirs->push_back(std::pair<std::string, std::string>(to_name, title));
-        }
-        from_file = std::string("<html lang=\"ru\">\n"
-                    "<head>\n"
-                    "<link href=\"") + rel_path + "style.css\" rel=\"stylesheet\" type=\"text/css\">\n"
-                    "<meta charset=\"utf-8\">\n"
-                    "</head>\n"
-                    "<body>\n"
-                    "<script src=\"" + rel_path + "common.js\"></script>\n"
-                    "<script src=\"" + rel_path + "\"></script>\n"
-                    "<script>StartPage(" + QuoteJs(title) + ")</script>\n"
-                    + from_file + 
-                    "\n</body>\n</html>\n";
-    }
-
-    bool exists = false;
-    struct stat dir_stat = {};
-    if (lstat(to_name.c_str(), &dir_stat) != -1) {
-        if ((dir_stat.st_mode & S_IFMT) != S_IFDIR) {
-            exists = true;
-        } else {
-            Remove(to_name);
-        }
-    }
-
-    if (exists) {
-        FsTools::LoadFile(to_name, SIZE_MAX, &to_file);
-        if (to_file == from_file) {
-            return;
-        }
-    }
-
-    std::cout << "SyncFile " << from_name << ", " << to_name << std::endl;
-    FsTools::SaveFile(to_name, from_file);
-}
-
-static void SyncDir(const std::string& from, const std::string& to, SyncedDirs* synced_dirs = nullptr) {
-    // Delete file, create dir
-    bool need_create_dir = true;
-    struct stat dir_stat = {};
-    if (lstat(to.c_str(), &dir_stat) != -1) {
-        need_create_dir = false;
-        if ((dir_stat.st_mode & S_IFMT) != S_IFDIR) {
-            Remove(to);
-            need_create_dir = true;
-        }
-    }
-    if (need_create_dir) {
-        std::cout << "Make dir " << to << std::endl;
-        if (mkdir(to.c_str(), 0777) != 0) {
-            throw std::runtime_error("Failed to create directory " + to + ", errno " + std::to_string(errno));
-        }
-    }
-
-    // Copy files
-    FsTools::FindFiles dir(from.c_str());
-    while (dir.Next()) {
-        const std::string name = dir.Item()->d_name;
-        if ((name == ".") && (name == "..")) {
-            continue;
-        }
-        if ((dir.Item()->d_type & DT_DIR) != 0) {
-            SyncDir(from + "/" + name, to + "/" + name);
-        } else {
-            if (synced_dirs != nullptr && name == "russian.html") {
-                SyncFile(from + "/" + name, to + "/" + name, true, "../../", synced_dirs);
-            } else {
-                SyncFile(from + "/" + name, to + "/" + name);
-            }
-        }
-    }
-
-    // TODO: Drop files
-}
-
-void MakeCompsJsState::MakeLevel(uint32_t deep, std::string upPath, std::string relPath, bool photo_dir) {
-    FsTools::FindFiles dir(upPath.c_str());
-
-    SyncedDirs synced_dirs;
-    
     out += "items:{\n";
 
-    while (dir.Next()) {
-        const std::string name = dir.Item()->d_name;
-        const std::string extension = GetFileExtension(name);
+    for (const auto &entry : fs::directory_iterator(upPath)) {
+        const fs::path &full_path = entry.path();
+        const std::string name = full_path.filename().generic_string();
+        const std::string extension = full_path.extension().generic_string();
+        const fs::path target_path = relPath / name;
 
         // Ignore files
-        if ((name == ".") && (name == "..")) {
+        if (deep == 0 && name == ".git")
             continue;
-        }
-        if ((deep == 0) && (name == ".git")) {
+        if (extension == ".info")
             continue;
-        }
-        if (extension == "info") {
-            continue;
-        }
-
-        // Get file date and size
-        const std::string full_path = upPath + "/" + name;
-        struct stat file_stat {};
-        GetFileStat(full_path, &file_stat);
 
         // Make preview
-        if (photo_dir) {
-            if ((extension == "jpg") || (extension == "png")) {
-                const std::string preview_file_name = relPath + name;
-                const bool preview_file_exists = std::filesystem::exists(preview_file_name);
-                struct stat preview_file_stat {};
-                if (preview_file_exists) {
-                    GetFileStat(preview_file_name, &preview_file_stat);
+        if (photo_dir && (extension == ".jpg" || extension == ".png")) {
+            if (!fs::exists(target_path) || fs::last_write_time(target_path) < fs::last_write_time(full_path)) {
+                if (!relPath.empty()) {
+                    fs::create_directories(relPath);
                 }
-                if (!preview_file_exists || (preview_file_stat.st_mtime < file_stat.st_mtime)) {
-                    RecursiveMkdir(relPath);
-                    const std::string command =
-                        "convert " + full_path + " -quality 85 -resize 300\\>x200\\> " + preview_file_name;
-                    std::cout << command << std::endl;
-                    if (system(command.c_str()) != 0) {
-                        throw std::runtime_error("Failed to execute system(" + command + ")");
-                    }
-                }
+                const std::string command = "convert \"" + full_path.generic_string() +
+                                            "\" -quality 85 -resize 300\\>x200\\> \"" + target_path.generic_string() +
+                                            "\"";
+                std::cout << command << std::endl;
+                if (std::system(command.c_str()) != 0)
+                    throw std::runtime_error("Failed to execute system(" + command + ")");
             }
         }
 
         out += QuoteJs(name);
         out += ":{";
 
-        if ((file_stat.st_mode & S_IFMT) == S_IFDIR) {
+        if (entry.is_directory()) {
             out += "\ndir:1,\n";
-            MakeLevel(deep + 1, full_path, relPath + name + "/", name == "photo");
-            if (extension == "html") {
-                SyncDir(full_path, relPath + name, &synced_dirs);
-            }
+            MakeLevel(deep + 1, full_path, target_path, name == "photo");
+            if (deep == 1 && extension == ".html")
+                CopyAndPrepareHtmlDirectory(full_path, target_path, articles);
         } else {
-            if ((deep == 1) && (extension == "html")) {
-                SyncFile(full_path, relPath + name, true, "../", &synced_dirs);
-            } else if ((deep == 1) && ((name == "russian.txt") || (name == "english.txt"))) {
-                std::string text;
-                FsTools::LoadFile(full_path, SIZE_MAX, &text);
+            if (deep == 1 && extension == ".html") {
+                CopyAndPrepareHtmlFile(full_path, target_path, "../", articles, true);
+            } else if (deep == 1 && (name == "russian.txt" || name == "english.txt")) {
+                std::string text = LoadFile(full_path);
+                const auto a = text.find("\n\n");
+                if (a == std::string::npos)
+                    throw std::runtime_error("Incorrect file " + full_path.generic_string());
+                const auto b = text.find("\n\n", a + 1);
+                if (b == std::string::npos)
+                    throw std::runtime_error("Incorrect file " + full_path.generic_string());
 
-                auto a = text.find("\n\n");
-                if (a == std::string::npos) {
-                    throw std::runtime_error("Incorrect file " + full_path);
-                }
-                auto b = text.find("\n\n", a + 1);
-                if (b == std::string::npos) {
-                    throw std::runtime_error("Incorrect file " + full_path);
-                }
                 out += "\nname:";
                 const std::string comp_title = text.substr(0, a);
-                if (relPath.size() > 1)
-                    comp_names[comp_title] = relPath.substr(0, relPath.size() - 1); // Remove /
+                if (!relPath.empty())
+                    comp_names[comp_title] = relPath.generic_string();
                 out += QuoteJs(comp_title);
                 out += ",";
                 out += "\nparams:";
@@ -342,10 +231,9 @@ void MakeCompsJsState::MakeLevel(uint32_t deep, std::string upPath, std::string 
             }
 
             // Push info file
-            const std::string info_file_name = full_path + ".info";
-            if (std::filesystem::exists(info_file_name)) {
-                std::string info_file;
-                FsTools::LoadFile(info_file_name, SIZE_MAX, &info_file);
+            const fs::path info_file_path = full_path.generic_string() + ".info";
+            if (fs::exists(info_file_path)) {
+                std::string info_file = LoadFile(info_file_path);
                 out += "\n";
                 out += info_file;
                 out += "\n";
@@ -357,9 +245,19 @@ void MakeCompsJsState::MakeLevel(uint32_t deep, std::string upPath, std::string 
 
     out += "},\n";
 
-    if (!synced_dirs.empty()) {
+    if (relPath != "" && fs::exists(relPath)) {
+        for (const auto &entry : fs::directory_iterator(relPath)) {
+            const fs::path &dst_path = entry.path();
+            if (!fs::exists(fs::symlink_status(upPath / dst_path.filename()))) {
+                std::cout << "Remove " << dst_path.generic_string() << std::endl;
+                fs::remove_all(dst_path);
+            }
+        }
+    }
+
+    if (!articles.empty()) {
         out += "synced:{\n";
-        for (auto& i : synced_dirs) {
+        for (const auto &i : articles) {
             out += QuoteJs(i.first);
             out += ": ";
             out += QuoteJs(i.second);
@@ -369,12 +267,16 @@ void MakeCompsJsState::MakeLevel(uint32_t deep, std::string upPath, std::string 
     }
 }
 
-static void MakeCompJs() {
-    MakeCompsJsState state;
-    state.Start();
-}
-
 int main() {
-    MakeCompJs();  //! try catch
-    return 0;
+    try {
+        MakeCompsJsState state;
+        state.Start();
+        return 0;
+    } catch (const std::exception &e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+        return 1;
+    } catch (...) {
+        std::cerr << "Unknown error" << std::endl;
+        return 1;
+    }
 }
