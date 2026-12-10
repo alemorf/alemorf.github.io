@@ -1,210 +1,286 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="style.css" rel="stylesheet" type="text/css">
 <style>
-body {
-    background: white;
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
 }
 .button {
-    position: absolute;
-    display: inline-block;
-    transition: 0.3s opacity;
+    position: fixed;
     width: 48px;
     height: 48px;
-    margin: 8pt;
+    margin: 12px;
+    border-radius: 10px;
+    background: #0072c6;
+    color: white;
+    font-size: 28px;
+    line-height: 48px;
+    text-align: center;
     cursor: pointer;
+    z-index: 10;
+    transition: background 0.2s, transform 0.1s;
+    user-select: none;
 }
 .button:hover {
-    opacity: 0.8;
+    background: #006cbc;
+}
+.button:active {
+    transform: scale(0.94);
 }
 #splash {
-    color: #804080;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1870c8;
     font-size: 48pt;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 5;
 }
-.photo_main {
-    left: 0px;
-    top: 0px;
-    position: absolute;
-    display: table;
-    width: 100%;
-    height: 100%;
+.stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
-.photo_main > div {
-    display: table-cell;
-    width: 100%;
-    height: 100%;
+.stage.full-mode {
+    position: static;
+    display: block;
+    min-width: 100%;
+    min-height: 100%;
     text-align: center;
+    overflow: auto;
+    cursor: grab;
+}
+.stage.full-mode:active {
+    cursor: grabbing;
+}
+.stage img {
+    display: block;
+    opacity: 0;
+    transition: opacity 0.3s;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.stage:not(.full-mode) img {
+    max-width: 100vw;
+    max-height: 100vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+.stage.full-mode img {
+    display: inline-block;
     vertical-align: middle;
+}
+#info {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 150px);
+    padding: 4px 12px;
+    border-radius: 10px;
+    background: #0072c6;
+    color: white;
+    font-size: 13px;
     text-align: center;
+    pointer-events: none;
+    z-index: 10;
 }
 </style>
-<meta charset="utf-8">
 </head>
 <body>
-<script language="JavaScript" src="comps.js"></script>
-<script language="JavaScript" src="common.js"></script>
 
-<div class="photo_main"><div id="img1"></div></div>
-<div class="photo_main"><div id="img2"></div></div>
-<div class="photo_main"><div><div id="splash">💾</div></div></div>
+<div id="splash">💾</div>
+<div id="stage" class="stage"></div>
+<div id="info"></div>
+<div id="button1" class="button" onclick="prev()" style="left:0;bottom:0;">←</div>
+<div id="button2" class="button" onclick="exit()" style="left:0;top:0;">↖</div>
+<div id="button3" class="button" onclick="next()" style="right:0;bottom:0;">→</div>
 
-<div class="button" id="button1" onclick="prev()" style="left:0px;bottom:0px;z-index:5;background:url(prev.svg) no-repeat center center;"></div>
-<div class="button" id="button2" onclick="exit()" style="left:0px;top:0px;z-index:5;background:url(back.svg) no-repeat center center;"></div>
-<div class="button" id="button3" onclick="next()" style="right:0px;bottom:0px;z-index:5;background:url(next.svg) no-repeat center center;"></div>
-<div class="button" id="button4" onclick="full()" style="right:0px;top:0px;z-index:5;background:url(zoom.svg) no-repeat center center;"></div>
+<script src="comps.js"></script>
+<script src="common.js"></script>
+<script>
+const stage = document.getElementById("stage");
+const splash = document.getElementById("splash");
+const info = document.getElementById("info");
 
-<script language="JavaScript">
+const compId = window._args.path;
+const compItem = comps.items[compId].items;
+const isEn = window._args.lang === "en" && compItem["english.txt"];
+const title = isEn ? compItem["english.txt"].name : compItem["russian.txt"].name;
 
-const button1 = document.getElementById("button1");
-const button2 = document.getElementById("button2");
-const button3 = document.getElementById("button3");
-const button4 = document.getElementById("button4");
+const photos = Object.keys(compItem["photo"].items).sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+);
 
-window.onscroll = function(e) {
-    const x = document.body.scrollLeft + "px";
-    const y = document.body.scrollTop + "px";
-    button1.style.left = x;
-    button1.style.bottom = "-" + y;
-    button2.style.left = x;
-    button2.style.top = y;
-    button3.style.right = "-" + x;
-    button3.style.bottom = "-" + y;
-    button4.style.right = "-" + x;
-    button4.style.top = y;
+let n = Math.max(0, photos.indexOf(window._args.n));
+let full_size = false;
+let currentImg = null;
+let loadToken = 0;
+
+function photoUrl(index) {
+    return "https://raw.githubusercontent.com/alemorf/retro_computers/master/" + compId + "/photo/" + photos[index];
 }
 
-var full_size = false;
-var title = comps.items[window._args.path].items["russian.txt"].name;
-
-// Make photos list
-var info = comps.items[window._args.path].items["photo"];
-let photos = [];
-for(const i in info.items) {
-   photos.push(i);
+function preloadNeighbors() {
+    if (photos.length <= 1) return;
+    const nextIdx = (n + 1) % photos.length;
+    const prevIdx = (n - 1 + photos.length) % photos.length;
+    new Image().src = photoUrl(nextIdx);
+    new Image().src = photoUrl(prevIdx);
 }
-photos.sort(function(a,b) {
-    const x = a.split(".")[0] * 1;
-    const y = b.split(".")[0] * 1;
-    return (x < y) ? -1 : ((x > y) ? 1 : 0);
-});
-
-// Find photo
-let n = 0;
-for (let i in photos) {
-    if (photos[i] == window._args.n) {
-        n = i * 1;
-        break;
-    }
-}
-
-var img = 0;
-var splash = document.getElementById("splash");
-var imgn = 1;
-var img1 = document.getElementById("img1");
-var img2 = document.getElementById("img2");
-
-const big_photos_path = "https://raw.githubusercontent.com/alemorf/retro_computers/master/";
 
 function show() {
-    splash.style.transition = "0.5s";
+    const token = ++loadToken;
+    full_size = false;
+    stage.classList.remove("full-mode");
+    window.scrollTo(0, 0);
+
     splash.style.opacity = 1;
 
-    img = document.createElement('img');
-    img.onload = function()
-    {
+    const img = new Image();
+    img.onload = function() {
+        if (token !== loadToken) return;
         splash.style.opacity = 0;
-        img._width = img.width;
-        img._height = img.height;
-        resize();
-        img.style.display = "inline-block";
-        setTimeout(function(){img.style.opacity = 1;},50);
-        var parent2 = imgn ? img2 : img1;
-        if(parent2.childNodes.length > 0) {
-            parent2.childNodes[0].style.opacity = 0;
-        }
-    }
-    img.src = (big_photos_path + window._args.path + "/photo/" + photos[n]);
-    img.style.display = "none";
-    img.style.opacity = 0;
-    img.style.display = "none";
-    img.style.transition = "0.5s opacity";
+        stage.innerHTML = "";
+        stage.appendChild(img);
+        currentImg = img;
+        requestAnimationFrame(() => {
+            img.style.opacity = 1;
+        });
+        updateInfo();
+        preloadNeighbors();
+    };
+    img.onerror = function() {
+        if (token !== loadToken) return;
+        splash.style.opacity = 0;
+    };
+    img.onclick = function(e) {
+        e.stopPropagation();
+        if (canZoom()) full();
+    };
+    img.src = photoUrl(n);
+    updateInfo();
+}
 
-    imgn = !imgn;
-    var parent = imgn ? img1 : img2;
-    if(parent.childNodes.length > 0) parent.removeChild(parent.childNodes[0]);
-    img1.parentNode.style.zIndex = imgn ? -1 : -2;
-    img2.parentNode.style.zIndex = imgn ? -2 : -1;
-    parent.appendChild(img);
-    resize();
+function canZoom() {
+    if (!currentImg) return false;
+    return currentImg.naturalWidth > window.innerWidth ||
+           currentImg.naturalHeight > window.innerHeight;
+}
+
+function updateInfo() {
+    let s = title + ". " +
+            (isEn ? "Photo " : "Фото ") + (n + 1) +
+            (isEn ? " of " : " из ") + photos.length + ".";
+    if (currentImg && currentImg.naturalWidth) {
+        const nw = currentImg.naturalWidth;
+        const nh = currentImg.naturalHeight;
+        const scale = full_size ? 100 : Math.min(100, Math.ceil((currentImg.clientWidth / nw) * 100));
+        s += (isEn ? " Size " : " Размер ") + nw + "×" + nh +
+             (isEn ? ". Zoom " : ". Масштаб ") + scale + "%.";
+    }
+    info.textContent = s;
+    document.title = (document._title_start || "") + s;
 }
 
 function prev() {
-    n = (n == 0) ? (photos.length - 1) : (n - 1);
+    n = (n === 0) ? (photos.length - 1) : (n - 1);
     show();
 }
 
 function next() {
-    n = (n == (photos.length - 1)) ? 0 : (n + 1);
+    n = (n === photos.length - 1) ? 0 : (n + 1);
     show();
 }
 
 function exit() {
-    window.history.back();
+    location.href = "computer.html?id=" + encodeURIComponent(compId);
 }
 
 function full() {
-    if (!img) return;
+    if (!currentImg || (!full_size && !canZoom())) return;
     full_size = !full_size;
-    resize();
+    stage.classList.toggle("full-mode", full_size);
+    if (!full_size) window.scrollTo(0, 0);
+    updateInfo();
 }
 
-function resize() {
-    var s = document._title_start + title + ". Фотография " + (n + 1) + " из " + photos.length + ".";
-    if(img._width) {
-        var w = img._width, h = img._height;
-        if (!full_size) {
-            if (w > document.body.clientWidth) {
-                h = Math.ceil(h * ((document.body.clientWidth) / w));
-                w = document.body.clientWidth;
-            }
-            if (h > document.body.clientHeight) {
-                w = Math.ceil(w * ((document.body.clientHeight) / h));
-                h = document.body.clientHeight;
-            }
-            document.body.scrollLeft = 0;
-            document.body.scrollTop = 0;
-        }
-        img.width = w;
-        img.height = h;
-        button4.style.display = (full_size || w < img._width) ? "block" : "none";
-        s += " Paзмер " + img._width + "x" + img._height + ". Масштаб " + Math.ceil(w / img._width * 100) + "%.";
+// Перетаскивание мышкой в режиме 100% масштаба
+let isDragging = false, startX = 0, startY = 0, scrollX = 0, scrollY = 0;
+stage.addEventListener("mousedown", (e) => {
+    if (!full_size) return;
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    scrollX = window.scrollX;
+    scrollY = window.scrollY;
+});
+window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    window.scrollTo(scrollX - dx, scrollY - dy);
+});
+window.addEventListener("mouseup", () => {
+    isDragging = false;
+});
+
+window.addEventListener("resize", updateInfo);
+
+// Свайпы на сенсорных экранах
+let touchStartX = 0, touchStartY = 0;
+
+stage.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
     }
-    document.title = s;
-}
+}, { passive: true });
 
-window.onresize = resize;
+stage.addEventListener("touchend", (e) => {
+    if (full_size || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        dx > 0 ? prev() : next();
+    }
+}, { passive: true });
 
-document.onkeydown = function(event) {
-    switch (event.which) {
-        case 27: 
+document.addEventListener("keydown", (event) => {
+    switch (event.key) {
+        case "Escape":
             exit();
             break;
-        case 37:
-            if (img.width <= document.body.clientWidth) {
-                prev(); 
-            }
+        case "ArrowLeft":
+            prev();
             break;
-        case 39: 
-            if (img.width <= document.body.clientWidth) {
-                next();
-            }
+        case "ArrowRight":
+            next();
             break;
-        case 32:
+        case " ":
+            event.preventDefault();
             full();
             break;
     }
-}
+});
 
 show();
 </script>
+</body>
+</html>
 
