@@ -18377,9 +18377,9 @@ items:{
 dir:1,
 items:{
 "english.txt":{
-name:"Micro-80",
-params:"Year\x091983\x0ARAM\x0964 KB\x0AROM\x092 KB\x0ACPU\x09K580VM80A 2.5 MHz\x0AText\x0964x32x16",
-body:"TODO\x0A",},
+name:"The \x22Micro-80\x22 is the first Soviet DIY computer designed for self-assembly.\x0AIts schematics and hexadecimal dumps were published in \x22Radio\x22 magazine,\x0Astarting with the article \x22The First Step\x22 in issue No. 9/1982. The computer\x0Awas developed by engineers Gennady Zelenko, Sergey Popov, and Viktor Panov,\x0Awith the very first prototype completed back in 1980.",
+params:"The primary goal of the \x22Micro-80\x22 was to teach Soviet electronics hobbyists how\x0Ato understand and build computers and microprocessor hardware. In each magazine\x0Ainstallment, the authors explained how the next subsystem of the machine\x0Aworked. Only a small fraction of readers managed to build it—yet dozens of\x0Aenthusiasts completed the project across the country.",
+body:"The signature feature of the \x22Micro-80\x22 is its front panel (debug module)\x0Apacked with LEDs and toggle switches, much like classic 1970s minicomputers.\x0AThe \x22Micro-80\x22 front panel is far more capable than that of the Altair 8800. It\x0Aallows building and debugging the computer stage by stage—long before the video\x0Aadapter and keyboard are even soldered. The panel gives full control over the\x0ACPU and lets you:\x0A\x0A* Monitor the machine in real time—LEDs display the state of the address and\x0Adata buses as well as control signals.\x0A\x0A* Read and write memory manually—using toggle switches, you can dial in any\x0Aaddress, inspect the contents of a memory cell, or enter a machine-code program\x0Ainto RAM.\x0A\x0A* Generate arbitrary signals on the system bus and test individual boards\x0Awithout the CPU.\x0A\x0A* Debug software in hardware—single-step through code (one instruction or even\x0Aone machine cycle at a time), set hardware breakpoints at a target address, and\x0Astart execution from any address.\x0A\x0A* Use \x22port 0\x22—8 LEDs and 8 toggle switches directly accessible from software.\x0AA program can light up these indicators or read the switch states. Whenever\x0Aport 0 is accessed, the CPU halts until the \x22READY\x22 button is pressed.\x0A\x0ABy today's standards, building a \x22Micro-80\x22 was a monumental undertaking. The\x0Acomputer did not use large-scale specialized controller chips like the\x0AKR580VG75 or KR580VT57. At its core was a K580IK80A processor, while the entire\x0Arest of the machine was built from discrete K155-series logic ICs and K589AP\x0Abus transceivers. Memory was implemented using either 1-kilobit K565RU2 or\x0A16-kilobit K565RU3 DRAM chips, allowing total RAM capacities ranging from 1 KB\x0Ato 64 KB. In total, the circuit contained roughly 120 ICs spread across\x0Amultiple separate boards connected via a common bus, drawing around 100 W from\x0Athe mains.\x0A\x0AThe video adapter supported only a monochrome text mode with a resolution of\x0A64×32 characters (6×8 pixel cells). However, on consumer TVs of that era, the\x0Aouter rows often spilled beyond the visible screen area, leaving fewer usable\x0Alines in practice. While there was no true bitmap graphics mode, the character\x0Agenerator included semigraphic glyphs enabling a 128×64 dot resolution.\x0A\x0AThe video adapter had a notable quirk: the CPU could not read back data written\x0Ato video memory. Installing a full 64 KB of RAM solved this issue, as main\x0Amemory then mirrored the video buffer, allowing the processor to read screen\x0Adata from regular RAM. Additionally, whenever the CPU accessed video memory,\x0Abrief interference (\x22snow\x22) appeared on the screen.\x0A\x0AThe native software library for the \x22Micro-80\x22 was modest, consisting mainly of\x0Aa system \x22Monitor\x22 and a BASIC interpreter. Later, a modified \x22Monitor\x22 was\x0Aadapted for the \x22Micro-80,\x22 allowing it to run some software and games from\x0Athe \x22Radio-86RK.\x22\x0A\x0AThe \x22Micro-80\x22 also served as the basis for a later, simpler DIY computer—the\x0A\x22UT-88.\x22\x0A\x0A*** My Unit ***\x0A\x0AI built my own \x22Micro-80\x22 on 1980s perfboards using PEVTL-2 magnet wire and\x0Acrafted an aluminum enclosure for it in the style of the Altair 8800. I used\x0Aauthentic period components and stayed as faithful to the original schematics\x0Aas possible, while solving several inherent quirks of the \x22Micro-80\x22 and\x0Aexpanding its capabilities:\x0A\x0A1. Eliminated screen \x22snow\x22 by synchronizing the video adapter with the CPU.\x0A2. Expanded the character font from 6×8 to 8×10 pixels.\x0A3. Added color support to both the video hardware and the firmware.\x0A4. Added lowercase letters to both the video hardware and the firmware.\x0A5. Reworked sync pulse generation for a much more stable picture on the\x0Amonitor.\x0A6. Modified the dynamic RAM board to work properly with the front panel.\x0A7. Designed a floppy disk controller based on the KR1818VG93 chip and ported\x0ACP/M.\x0A8. Added an RS-232 serial port and connected the \x22Micro-80\x22 to a modern PC.\x0A\x0AI also developed an online \x22Micro-80\x22 emulator in JavaScript and, keeping with\x0Atradition, wrote my own version of \x22Color Lines\x22 and a file manager for the\x0Amachine.\x0A\x0A",},
 "standard_firmware_1989":{
 dir:1,
 items:{
@@ -18432,6 +18432,7 @@ items:{
 "photo":{
 dir:1,
 items:{
+"0.jpg":{},
 },
 },
 "my_font_8x10":{
@@ -18446,9 +18447,9 @@ items:{
 },
 },
 "russian.txt":{
-name:"Микро-80",
-params:"Год\x091983\x0AОЗУ\x0964 КБ\x0AПЗУ\x092 КБ\x0AПроц\x09К580ВМ80А 2.5 МГц\x0AТекст\x0964x32x16",
-body:"TODO",},
+name:"«Микро-80» — первый советский компьютер для самостоятельной сборки. Его схемы\x0Aи шестнадцатеричные дампы публиковались в журнале «Радио», начиная со статьи\x0A«Первый шаг» в № 9 за 1982 год. Компьютер разработали инженеры Геннадий\x0AЗеленко, Сергей Попов и Виктор Панов. Причём первая версия компьютера была\x0Aготова ещё в 1980 году.",
+params:"Главной задачей «Микро-80» было научить советских радиолюбителей понимать и\x0Aконструировать компьютеры и микропроцессорную технику. Авторы в каждой статье\x0Aпоказывали, как работает очередной узел машины. Повторить конструкцию смогли\x0Aнемногие — но всё же таких энтузиастов были десятки.",
+body:"Главная фишка «Микро-80» — передняя панель (отладочный модуль) с множеством\x0Aсветодиодов и переключателей, как у классических мини-ЭВМ 1970-х годов.\x0AПанель «Микро-80» гораздо функциональнее, чем у Altair 8800. С её помощью\x0Aможно собирать и отлаживать компьютер поэтапно — задолго до того, как будут\x0Aспаяны видеоадаптер и клавиатура. Панель даёт полный контроль над процессором\x0Aи позволяет:\x0A\x0A* Наблюдать за работой машины в реальном времени — светодиоды отображают\x0Aсостояние шин адреса и данных, а также управляющие сигналы.\x0A\x0A* Вручную читать и записывать память — с помощью тумблеров можно выставить\x0Aлюбой адрес, посмотреть содержимое ячейки или занести в ОЗУ программу в\x0Aмашинных кодах.\x0A\x0A* Формировать любые сигналы на системной шине и проверять работу отдельных\x0Aплат без участия процессора.\x0A\x0A* Отлаживать программы аппаратно — выполнять код пошагово (по одной команде\x0Aили даже по одному машинному циклу), ставить аппаратные точки останова по\x0Aнужному адресу, запускать программу с любого адреса.\x0A\x0A* Использовать «порт 0» — это 8 светодиодов и 8 тумблеров, доступных\x0Aнапрямую из программ. Программа может зажигать эти индикаторы или считывать\x0Aположение тумблеров. При обращении к порту 0 процессор останавливается до\x0Aнажатия кнопки «ГОТОВ».\x0A\x0AПо современным меркам сборка «Микро-80» выглядит настоящим подвигом. В\x0Aкомпьютере не использовались большие специализированные микросхемы вроде\x0AКР580ВГ75 или КР580ВТ57. В основе машины лежал процессор К580ИК80А, а вся\x0Aостальная схема строилась на логике серии К155 и шинных формирователях К589АП.\x0AВ качестве памяти применялись микросхемы К565РУ2 объёмом 1 Кбит либо К565РУ3\x0Aобъёмом 16 Кбит, а общий объём ОЗУ мог составлять от 1 до 64 КБ. В итоге схема\x0Aнасчитывала около 120 микросхем, а сам компьютер состоял из множества отдельных\x0Aплат, соединявшихся через общую шину. Потребление от сети составляло около\x0A100 Вт.\x0A\x0AВидеоадаптер работал только в текстовом чёрно-белом режиме с разрешением 64×32\x0Aсимвола (размер знакоместа 6×8 точек). Правда, на экранах бытовых телевизоров\x0Aтого времени крайние строки часто уходили за пределы видимой области, поэтому\x0Aреально использовалось меньше строк. Аппаратной графики не было, но\x0Aзнакогенератор содержал псевдографические символы, дававшие разрешение 128×64\x0Aточки.\x0A\x0AУ видеоадаптера есть особенность: процессор не может считать обратно записанные\x0Aв видеопамять данные. Эта проблема решается при установке 64 КБ ОЗУ — тогда\x0Aосновная память содержит дубликат видеопамяти, и процессор считывает данные\x0Aоттуда. Кроме того, при обращении процессора к видеопамяти на экране появлялись\x0Aкратковременные помехи («снег»).\x0A\x0AПрограммное обеспечение для «Микро-80» было скромным — в основном это системный\x0A«Монитор» и интерпретатор языка Бейсик. Позже для «Микро-80» адаптировали\x0Aспециальную версию «Монитора», позволившую запускать на нём некоторые\x0Aпрограммы и игры от «Радио-86РК».\x0A\x0AТакже на базе «Микро-80» позже появился более простой в сборке компьютер\x0A«ЮТ-88».\x0A\x0A*** Мой экземпляр ***\x0A\x0AСвой «Микро-80» я собрал на макетных платах 1980-х годов проводом ПЭВТЛ-2 и\x0Aизготовил для него алюминиевый корпус в стиле Altair 8800. Я использовал\x0Aаутентичные детали и максимально повторял оригинальную схему, но при этом\x0Aрешил несколько врождённых проблем «Микро-80» и расширил его возможности:\x0A\x0A1. Убрал «снег» с экрана, синхронизировав видеоадаптер с процессором.\x0A2. Увеличил шрифт с 6×8 до 8×10 точек.\x0A3. Добавил в видеоадаптер и прошивку поддержку цвета.\x0A4. Добавил в видеоадаптер и прошивку строчные буквы.\x0A5. Доработал формирование синхроимпульсов — изображение на мониторе стало\x0Aгораздо стабильнее.\x0A6. Доработал блок динамического ОЗУ, чтобы он корректно работал с передней\x0Aпанелью.\x0A7. Разработал контроллер дисковода на микросхеме КР1818ВГ93 и портировал CP/M.\x0A8. Добавил последовательный порт RS-232 и соединил «Микро-80» с современным\x0Aкомпьютером.\x0A\x0AТакже я разработал онлайн-эмулятор «Микро-80» на JavaScript и, по традиции,\x0Aнаписал для этого компьютера игру «Цветные линии» и файловый менеджер.\x0A\x0A",},
 "standard_firmware_1983":{
 dir:1,
 items:{
@@ -20650,7 +20651,6 @@ links:{
 "Kristall-2":"Crystall_2",
 "Kroha":"Kroha",
 "Lvov PK-01":"Lvov_PK-01",
-"Micro-80":"Micro_80",
 "Microsha":"Microsha",
 "Mikro-88":"Mikro-88",
 "Ocean 240":"Ocean_240",
@@ -20669,6 +20669,7 @@ links:{
 "Specialist":"Specialist",
 "Specialist Linevskoy":"Specialist_Linevskoy",
 "Spektr-001":"Spectr-001",
+"The \x22Micro-80\x22 is the first Soviet DIY computer designed for self-assembly.\x0AIts schematics and hexadecimal dumps were published in \x22Radio\x22 magazine,\x0Astarting with the article \x22The First Step\x22 in issue No. 9/1982. The computer\x0Awas developed by engineers Gennady Zelenko, Sergey Popov, and Viktor Panov,\x0Awith the very first prototype completed back in 1980.":"Micro_80",
 "UT-88":"UT-88",
 "Unior FV-6506":"Unior_FV-6506",
 "Vector 06C":"Vector_06C",
@@ -20676,6 +20677,7 @@ links:{
 "Yamaha YIS-503IIIR KUVT 2":"Yamaha_YIS503III",
 "Yamaha YIS-503IIIR КУВТ 2":"Yamaha_YIS503III",
 "ZX Evolution":"ZX_Evolution",
+"«Микро-80» — первый советский компьютер для самостоятельной сборки. Его схемы\x0Aи шестнадцатеричные дампы публиковались в журнале «Радио», начиная со статьи\x0A«Первый шаг» в № 9 за 1982 год. Компьютер разработали инженеры Геннадий\x0AЗеленко, Сергей Попов и Виктор Панов. Причём первая версия компьютера была\x0Aготова ещё в 1980 году.":"Micro_80",
 "Агат 9":"Agat_9",
 "Альфа-БК":"Alfa-BK",
 "Апогей-БК01Ц":"Apogey_BK01C",
@@ -20696,7 +20698,6 @@ links:{
 "Кристалл-2":"Crystall_2",
 "Кроха":"Kroha",
 "Львов ПК-01":"Lvov_PK-01",
-"Микро-80":"Micro_80",
 "Микро-88":"Mikro-88",
 "Микроша":"Microsha",
 "Океан 240":"Ocean_240",
