@@ -8,6 +8,7 @@
     if (common_js) {
         const rootUrl = new URL('.', common_js.src);
         const rootHref = rootUrl.href;
+        document._rootHref = rootHref;
         const currentUrl = new URL(window.location.href);
         currentUrl.search = '';
         currentUrl.hash = '';
@@ -58,6 +59,12 @@ function StartPage(title) {
     }
     document._start_page_called = true;
 
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.href = document._rootHref + 'style.css';
+    document.head.appendChild(link);
+
     let meta = document.querySelector('meta[name="viewport"]');
     if (!meta) {
         meta = document.createElement('meta');
@@ -67,7 +74,7 @@ function StartPage(title) {
     meta.content = 'width=device-width, initial-scale=1.0';
 
     document.title = document._title_start + title;
-    
+
     const contentContainer = document.createElement('div');
     const header = document.createElement('div');
     header.className = 'h1';

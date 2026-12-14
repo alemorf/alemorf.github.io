@@ -87,6 +87,11 @@ void MakeCompsJsState::Start() {
     SaveFile(output_file_name, out);
 }
 
+static void CheckHtml(const std::string &html, const fs::path &to_name, const char *text) {
+    if (html.find(text) == std::string::npos)
+        throw std::runtime_error(std::string("No ") + text + " in file " + to_name.generic_string());
+}
+
 static std::string PrepareHtml(std::string html, const fs::path &to_name, const std::string &rel_path,
                                Articles &articles) {
     // Вырезать заголовок
@@ -101,21 +106,19 @@ static std::string PrepareHtml(std::string html, const fs::path &to_name, const 
     // Добавить в перечень статей
     articles.emplace_back(to_name.generic_string(), title);
 
-    // Добавить стандартную шапку сайта
-    return "<!DOCTYPE html>\n"
-           "<html lang=\"ru\">\n"
-           "<head>\n"
-           "<link href=\"" +
-           rel_path +
-           "style.css\" rel=\"stylesheet\" type=\"text/css\">\n"
-           "<meta charset=\"utf-8\">\n"
-           "</head>\n"
-           "<body>\n"
-           "<script src=\"" +
-           rel_path +
-           "common.js\"></script>\n"
-           "<script>StartPage(" +
-           QuoteJs(title) + ")</script>\n" + html;
+    CheckHtml(html, to_name, "<!DOCTYPE html>");
+    CheckHtml(html, to_name, "<head>");
+    CheckHtml(html, to_name, "<meta charset=\"utf-8\">");
+    CheckHtml(html, to_name, "</head>");
+    CheckHtml(html, to_name, "<body");
+    CheckHtml(html, to_name, "</body>");
+    CheckHtml(html, to_name, "</html>");
+
+    html.insert(p0, "<script src=\"" + rel_path +
+                        "common.js\"></script>\n"
+                        "<script>StartPage(" +
+                        QuoteJs(title) + ")</script>\n");
+    return html;
 }
 
 static void CopyAndPrepareHtmlFile(const fs::path &from_name, const fs::path &to_name, const std::string &rel_path,
