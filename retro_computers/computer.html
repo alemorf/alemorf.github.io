@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="style.css" rel="stylesheet" type="text/css">
+<script src="comps.js"></script>
 <style>
 .right_info {
     float: right;
@@ -11,13 +13,20 @@
     padding: 4px;
     margin-left: 24px;
     margin-bottom: 24px;
-    border-radius: 8pt;
+    border-radius: 8px;
 }
 .right_info td {
     padding-left: 8px;
     padding-right: 8px;
     padding-top: 2px;
     padding-bottom: 2px;
+}
+@media (max-width: 600px) {
+    .right_info {
+        float: none;
+        margin-left: 0;
+        width: 100%;
+    }
 }
 .materials_level {
     padding-left: 24px;
@@ -39,22 +48,10 @@
 .materials_opened_folder {
     background: url(folder_opened.png) left center no-repeat;
 }
-.photo_card {
-    display: inline-block;
-    width: 300px;
-    height: 200px;
-}
-.photo_card img {
-    display: block; /* no spaces after */
-    object-fit: contain; /* do not distort proportions */
-    width: 100%;
-    height: 100%;
-}
 </style>
+<script src="common.js"></script>
 </head>
 <body>
-<script src="common.js"></script>
-<script src="comps.js"></script>
 <script>
 const arg = window._args["id"];
 const comp = comps.items[arg] ?? { items: {} };
@@ -77,8 +74,7 @@ if (right_html != "") {
 
 function MakeArticles(container) {
     if (comp.synced && Object.keys(comp.synced).length > 0) {
-        const h2 = document.createElement("div");
-        h2.className = "h2";
+        const h2 = document.createElement("h2");
         h2.textContent = window._en ? "Articles" : "Статьи";
         container.appendChild(h2);
         for (let i in comp.synced) {
@@ -106,9 +102,9 @@ function ReplaceQuotes(text, regexp) {
     });
 }
 
-let main_html = descr_file.body.split("\n***").join('</p><div class="h2">')
-                                 .split("***\n").join('</div><p>')
-                                 .split("\n*").join('</p><p class="ul">')
+let main_html = descr_file.body.split("\n***").join('</p><h2>')
+                                 .split("***\n").join('</h2><p>')
+                                 .split("\n*").join('</p><p class="alemorf_p_list">')
                                  .split("\n\n").join("</p><p>");
 
 main_html = ReplaceQuotes(main_html, "«([^»]+)»");
@@ -128,14 +124,13 @@ if (photos.length > 0) {
         return parseInt(a, 10) - parseInt(b, 10);
     });
 
-    const h2 = document.createElement("div");
-    h2.className = "h2";
+    const h2 = document.createElement("h2");
     h2.textContent = window._en ? "Photos" : "Фотографии";
     content.appendChild(h2);
 
     for (const u of photos) {
         const a = document.createElement("a");
-        a.className = "border photo_card";
+        a.className = "alemorf_photo";
         a.href = "photo.html?path=" + encodeURIComponent(arg) + "&n=" + encodeURIComponent(u);
         const img = document.createElement("img");
         img.src = encodeURIComponent(arg) + "/photo/" + encodeURIComponent(u);
@@ -160,13 +155,12 @@ function MakeMaterials(parent, level, folder, path) {
         if ((level > 0) || (!hide_top_file[i] && !i.match(/.html$/)))
             sorted.push(i);
     if ((level == 0) && (sorted.length != 0)) {
-        let div = document.createElement("div");
-        div.className = "h2";
+        let div = document.createElement("h2");
         div.textContent = window._en ? "Materials" : "Материалы";
         parent.parentNode.insertBefore(div, parent);
         
         let a = document.createElement("div");
-        a.className = "h1_right";
+        a.className = "alemorf_right";
         div.appendChild(a);
 
         let b = document.createElement("a");

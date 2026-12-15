@@ -70,13 +70,12 @@ function StartPage(title) {
     document.title = document._titleStart + title;
 
     const contentContainer = document.createElement('div');
-    const header = document.createElement('div');
-    header.className = 'h1';
+    const header = document.createElement('h1');
 
     const titleBlock = document.createElement('div');
     if (document._upPath != '') {
         const homeLink = document.createElement('a');
-        homeLink.className = 'h1_home';
+        homeLink.className = 'alemorf_home';
         homeLink.href = document._upPath;
         homeLink.title = window._en ? 'Back' : 'Назад';
         homeLink.textContent = '↖';
@@ -106,7 +105,7 @@ function StartPage(title) {
     ];
 
     const socialsWrap = document.createElement('div');
-    socialsWrap.className = 'h1_right';
+    socialsWrap.className = 'alemorf_right';
 
     const authorName = document.createElement('div');
     authorName.textContent = window._en ? 'Aleksey Morozov (Alemorf)' : 'Алексей Морозов (Alemorf)';
@@ -136,7 +135,7 @@ function StartPage(title) {
     document._main = contentContainer;
 
     const mainWrapper = document.createElement('div');
-    mainWrapper.id = 'main';
+    mainWrapper.className = 'alemorf_main';
     mainWrapper.appendChild(contentContainer);
 
     document.body.appendChild(mainWrapper);
