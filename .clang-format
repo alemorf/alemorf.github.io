@@ -1,2 +1,8 @@
-Language:        JavaScript
-IndentWidth:     4
+Language: JavaScript
+BasedOnStyle: Google
+ColumnLimit:     120
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AlignAfterOpenBracket: DontAlign
+AllowShortFunctionsOnASingleLine: Empty
+

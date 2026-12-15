@@ -1,8 +1,8 @@
 'use strict';
 
-(function() {
-    document._title_start = "Алексей Морозов ‣ ";
-    document._up_path = "";
+void function() {
+    document._titleStart = 'Алексей Морозов ‣ ';
+    document._upPath = '';
 
     const common_js = document.currentScript || document.querySelector('script[src*="common.js"]');
     if (common_js) {
@@ -15,11 +15,11 @@
         const currentHref = currentUrl.href;
 
         if (currentHref !== rootHref && currentHref !== rootHref + 'index.html') {
-            document._up_path = rootHref + 'index.html';
+            document._upPath = rootHref + 'index.html';
             if (currentHref.startsWith(rootHref)) {
                 const parts = currentHref.slice(rootHref.length).split('/').filter(Boolean);
                 if (parts.length >= 2) {
-                    document._up_path = rootHref + "computer.html?id=" + encodeURIComponent(parts[0]);
+                    document._upPath = rootHref + 'computer.html?id=' + encodeURIComponent(parts[0]);
                 }
             }
         }
@@ -39,22 +39,22 @@
     }
 
     window._args = args;
-    window._en = args.language === "english";
+    window._en = args.language === 'english';
 
     window.MakeLanguageSwitchUrl = function() {
         const url = new URL(window.location.href);
         if (window._en) {
-            url.searchParams.delete("language");
+            url.searchParams.delete('language');
         } else {
-            url.searchParams.set("language", "english");
+            url.searchParams.set('language', 'english');
         }
         return url.toString();
     };
-})();
+}();
 
 function StartPage(title) {
     if (document._start_page_called) {
-        alert("StartPage() called!");
+        alert('StartPage() called!');
         return;
     }
     document._start_page_called = true;
@@ -73,46 +73,46 @@ function StartPage(title) {
     }
     meta.content = 'width=device-width, initial-scale=1.0';
 
-    document.title = document._title_start + title;
+    document.title = document._titleStart + title;
 
     const contentContainer = document.createElement('div');
     const header = document.createElement('div');
     header.className = 'h1';
 
     const titleBlock = document.createElement('div');
-    if (document._up_path != "") {
+    if (document._upPath != '') {
         const homeLink = document.createElement('a');
-        homeLink.className = "h1_home";
-        homeLink.href = document._up_path;
-        homeLink.title = window._en ? "Back" : "Назад";
-        homeLink.textContent = "↖";
+        homeLink.className = 'h1_home';
+        homeLink.href = document._upPath;
+        homeLink.title = window._en ? 'Back' : 'Назад';
+        homeLink.textContent = '↖';
         titleBlock.append(homeLink);
     }
     titleBlock.append(title);
     header.append(titleBlock);
 
     function ShowEmail() {
-        const email = window.atob("YWxla3NleS5mLm1vcm96b3ZAeWFuZGV4LnJ1");
+        const email = window.atob('YWxla3NleS5mLm1vcm96b3ZAeWFuZGV4LnJ1');
         if (navigator.clipboard) {
-            const successMsg = window._en ? "Copied to clipboard:\n\n" : "Скопировано в буфер обмена:\n\n";
+            const successMsg = window._en ? 'Copied to clipboard:\n\n' : 'Скопировано в буфер обмена:\n\n';
             navigator.clipboard.writeText(email)
                 .then(() => alert(successMsg + email))
-                .catch(() => alert(email)); // Если браузер заблокировал доступ к буферу
+                .catch(() => alert(email));  // Если браузер заблокировал доступ к буферу
         } else {
             alert(email);
         }
     }
 
     const socials = [
-        { name: 'YouTube', url: 'https://www.youtube.com/@Alemorf' },
-        { name: 'Rutube', url: 'https://rutube.ru/channel/23923803' },
-        { name: 'VKVideo', url: 'https://vkvideo.ru/@alemorfhobby' },
-        { name: 'GitHub', url: 'https://github.com/alemorf' },
-        { name: 'Email', onClick: ShowEmail },
+        {name: 'YouTube', url: 'https://www.youtube.com/@Alemorf'},
+        {name: 'Rutube', url: 'https://rutube.ru/channel/23923803'},
+        {name: 'VKVideo', url: 'https://vkvideo.ru/@alemorfhobby'},
+        {name: 'GitHub', url: 'https://github.com/alemorf'},
+        {name: 'Email', onClick: ShowEmail},
     ];
 
     const socialsWrap = document.createElement('div');
-    socialsWrap.className = "h1_right";
+    socialsWrap.className = 'h1_right';
 
     const authorName = document.createElement('div');
     authorName.textContent = window._en ? 'Aleksey Morozov (Alemorf)' : 'Алексей Морозов (Alemorf)';
@@ -121,7 +121,7 @@ function StartPage(title) {
     const linksContainer = document.createElement('div');
     for (const item of socials) {
         const link = document.createElement('a');
-        link.textContent = item.name + "↗";
+        link.textContent = item.name + '↗';
         if (item.onClick) {
             link.href = '#';
             link.addEventListener('click', (e) => {
@@ -142,7 +142,7 @@ function StartPage(title) {
     document._main = contentContainer;
 
     const mainWrapper = document.createElement('div');
-    mainWrapper.id = "main";
+    mainWrapper.id = 'main';
     mainWrapper.appendChild(contentContainer);
 
     document.body.appendChild(mainWrapper);
@@ -156,7 +156,7 @@ function StartPage(title) {
             }
             if (!afterMain) continue;
             if (node.nodeType === Node.ELEMENT_NODE &&
-               (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'NOSCRIPT'))
+                (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'NOSCRIPT'))
                 continue;
             contentContainer.appendChild(node);
         }
