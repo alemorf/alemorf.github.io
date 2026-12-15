@@ -8,9 +8,8 @@
 <style>
 .right_info {
     float: right;
-    background: #0072c6;
     color: #FFF;
-    padding: 4px;
+    padding: 10px 12px;
     margin-left: 24px;
     margin-bottom: 24px;
     border-radius: 8px;
@@ -20,6 +19,9 @@
     padding-right: 8px;
     padding-top: 2px;
     padding-bottom: 2px;
+}
+.right_info td:first-child {
+    opacity: 0.8;
 }
 @media (max-width: 600px) {
     .right_info {
@@ -41,12 +43,17 @@
 }
 .materials_file {
     background: url(file.png) left center no-repeat;
+    color: #005a9e;
 }
 .materials_closed_folder {
     background: url(folder_closed.png) left center no-repeat;
+    font-weight: 700;
+    color: #222; 
 }
 .materials_opened_folder {
     background: url(folder_opened.png) left center no-repeat;
+    font-weight: 700;
+    color: #222; 
 }
 </style>
 <script src="common.js"></script>
@@ -67,7 +74,7 @@ const right_html = descr_file.params.split("\n").join("</td></tr><tr><td>")
 
 if (right_html != "") {
     const table = document.createElement("table");
-    table.className = "right_info";
+    table.className = "right_info alemorf_backrgound";
     table.innerHTML = "<tr><td>" + right_html + "</td></tr>";
     content.appendChild(table);
 }
@@ -136,9 +143,9 @@ if (photos.length > 0) {
         const border = document.createElement('div');
         
         const img = document.createElement("img");
-        img.src = encodeURIComponent(arg) + "/photo/" + encodeURIComponent(u);
-        
+        img.src = encodeURIComponent(arg) + "/photo/" + encodeURIComponent(u);        
         border.appendChild(img);
+
         a.appendChild(border);
         content.appendChild(a);
     }

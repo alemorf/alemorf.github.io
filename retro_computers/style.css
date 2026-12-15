@@ -1,40 +1,66 @@
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('JetBrainsMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('JetBrainsMono-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
 body {
     overflow-y: scroll;
     background: #FFF url(background.png) 50% 50% fixed;
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'JetBrains Mono', monospace;
+        background-color: #f4f6f8;
+    background-image: 
+        linear-gradient(to right, rgba(0, 114, 198, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 114, 198, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
 }
 a {
     text-decoration: none;
     color: inherit;
-}
-a:hover {
-    text-decoration: underline;
 }
 .alemorf_main > div {
     width: 100%;
     max-width: 1280px;
     min-height: 100vh;
     margin: 0 auto;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
     background: white;
     padding: 0 16px 24px;
     box-sizing: border-box;
 }
 .alemorf_photo {
     display: inline-block;
+    vertical-align: top;
     text-align: center;
+    width: calc(25% - 16px);
+    margin: 6px 8px;
 }
-.alemorf_photo > div:first-child {
+.alemorf_photo > div:has(img) {
     display: inline-block;
-    width: 300px;
-    height: 200px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
     text-align: center;
-    vertical-align: middle;
-    margin: 6px;
-    border-radius: 8px;
+    border-radius: 16px;
     background: #EEE;
     overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+.alemorf_photo:hover > div:has(img) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 .alemorf_photo > div > img {
     display: block; /* no spaces after */
@@ -42,19 +68,46 @@ a:hover {
     width: 100%;
     height: 100%;
 }
+.alemorf_photo > div:not(:has(img)) {
+    margin-top: 8px;
+    color: #333;
+    transition: all 0.2s ease;
+}
+.alemorf_photo:hover > div:not(:has(img)) {
+    color: #0072c6;
+}
+.alemorf_photo:active > div:has(img) {
+    transform: translateY(0) scale(0.99);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 1100px) {
+    .alemorf_photo { width: calc(33.333% - 16px); }
+}
+@media (max-width: 800px) {
+    .alemorf_photo { width: calc(50% - 16px); }
+}
+@media (max-width: 480px) {
+    .alemorf_photo { width: calc(100% - 16px); }
+}
 h1, h2 {
     font-size: 1.5em;
     font-weight: normal;
-    margin: 22px -16px 16px;
+    margin: 22px -16px;
     color: white;
-    background: #0072c6 linear-gradient(0deg, #006cbc, #0072c6);
-    padding: 4px 16px;
+    background: #0072c6;
+    padding: 10px 16px;
     display: flex;
     align-items: center;
     flex-wrap: wrap-reverse;
     clear: both;
 }
+h1, h2, .alemorf_backrgound {
+    background: linear-gradient(90deg, #004e8c 0%, #0072c6 60%, #1084d0 100%);
+    background-attachment: fixed;
+    background-size: 100vw 100vh;
+}
 h1 {
+    font-weight: 700;
     margin-top: 0;
 }
 .alemorf_home {
@@ -67,21 +120,12 @@ h1 {
     font-size: 1rem;
 }
 .alemorf_right > div {
-    color: transparent;
-    background-clip: text;
-    -webkit-background-clip: text;
     margin-left: auto;
-    background-image: linear-gradient(0deg, #aaa, #fff, #fff);
 }
 .alemorf_right > div > a {
-    color: transparent;
-    background-clip: text;
-    -webkit-background-clip: text;
+    color: rgba(255, 255, 255, 0.85);
     padding-left: 8px;
-    background-image: linear-gradient(0deg, #fc8, #fff);
-}
-.alemorf_right > div > a:hover {
-    text-decoration-color: #fff;
+    font-weight: 400;
 }
 p {
     line-height: 1.5em;
@@ -89,7 +133,7 @@ p {
 }
 p a {
     color: #0072c6;
-}   
+}
 .alemorf_p_list::before {
     content: "• ";
 }
