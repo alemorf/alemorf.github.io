@@ -24,11 +24,10 @@ for (const { id, comp, title } of list) {
     const image = comp.items?.photo?.items?.["0.jpg"] ? (eid + '/photo/0.jpg') : "nophoto.jpg";
 
     const link = document.createElement('a');
-    link.style.cssText = 'text-align:center;display:inline-block';
+    link.className = 'alemorf_photo';
     link.href = 'computer.html?id=' + eid;
 
     const border = document.createElement('div');
-    border.className = 'alemorf_photo';
 
     const img = document.createElement('img');
     img.src = image;

@@ -23,6 +23,10 @@ a:hover {
 }
 .alemorf_photo {
     display: inline-block;
+    text-align: center;
+}
+.alemorf_photo > div:first-child {
+    display: inline-block;
     width: 300px;
     height: 200px;
     text-align: center;
@@ -32,7 +36,7 @@ a:hover {
     background: #EEE;
     overflow: hidden;
 }
-.alemorf_photo > img {
+.alemorf_photo > div > img {
     display: block; /* no spaces after */
     object-fit: contain; /* do not distort proportions */
     width: 100%;

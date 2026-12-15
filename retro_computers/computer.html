@@ -132,9 +132,14 @@ if (photos.length > 0) {
         const a = document.createElement("a");
         a.className = "alemorf_photo";
         a.href = "photo.html?path=" + encodeURIComponent(arg) + "&n=" + encodeURIComponent(u);
+        
+        const border = document.createElement('div');
+        
         const img = document.createElement("img");
         img.src = encodeURIComponent(arg) + "/photo/" + encodeURIComponent(u);
-        a.appendChild(img);
+        
+        border.appendChild(img);
+        a.appendChild(border);
         content.appendChild(a);
     }
 }
