@@ -59,12 +59,6 @@ function StartPage(title) {
     }
     document._start_page_called = true;
 
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.type = 'text/css';
-    link.href = document._rootHref + 'style.css';
-    document.head.appendChild(link);
-
     let meta = document.querySelector('meta[name="viewport"]');
     if (!meta) {
         meta = document.createElement('meta');

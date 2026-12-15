@@ -94,6 +94,13 @@ static void CheckHtml(const std::string &html, const fs::path &to_name, const ch
 
 static std::string PrepareHtml(std::string html, const fs::path &to_name, const std::string &rel_path,
                                Articles &articles) {
+    CheckHtml(html, to_name, "<!DOCTYPE html>");
+    CheckHtml(html, to_name, "<meta charset=\"utf-8\">");
+    CheckHtml(html, to_name, "</head>");
+    CheckHtml(html, to_name, "<body");
+    CheckHtml(html, to_name, "</body>");
+    CheckHtml(html, to_name, "</html>");
+
     // Вырезать заголовок
     static constexpr std::string_view open = "<h1>", close = "</h1>";
     const auto p0 = html.find(open);
@@ -106,18 +113,16 @@ static std::string PrepareHtml(std::string html, const fs::path &to_name, const 
     // Добавить в перечень статей
     articles.emplace_back(to_name.generic_string(), title);
 
-    CheckHtml(html, to_name, "<!DOCTYPE html>");
-    CheckHtml(html, to_name, "<head>");
-    CheckHtml(html, to_name, "<meta charset=\"utf-8\">");
-    CheckHtml(html, to_name, "</head>");
-    CheckHtml(html, to_name, "<body");
-    CheckHtml(html, to_name, "</body>");
-    CheckHtml(html, to_name, "</html>");
+    html.insert(p0, "<script>StartPage(" + QuoteJs(title) + ")</script>\n");
 
-    html.insert(p0, "<script src=\"" + rel_path +
-                        "common.js\"></script>\n"
-                        "<script>StartPage(" +
-                        QuoteJs(title) + ")</script>\n");
+    static const std::string head = "<head>\n";
+    const auto p2 = html.find(head);
+    if (p2 == std::string::npos)
+        throw std::runtime_error("No " + head + " in file " + to_name.generic_string());    
+
+    html.insert(p2 + head.size(), "<link href=\"" + rel_path + "style.css\" rel=\"stylesheet\" type=\"text/css\">\n"
+                                  "<script src=\"" + rel_path +"common.js\"></script>\n");
+
     return html;
 }
 
