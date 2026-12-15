@@ -66,6 +66,7 @@ a:hover {
 }
 .h2, h2 {
     margin-top: 22px;
+    clear: both;
 }
 p {
     line-height: 1.5em;
