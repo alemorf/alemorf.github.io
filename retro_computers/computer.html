@@ -114,6 +114,7 @@ let main_html = descr_file.body.split("\n***").join('</p><h2>')
                                  .split("\n*").join('</p><p class="alemorf_p_list">')
                                  .split("\n\n").join("</p><p>");
 
+main_html = main_html.replace(/(https?:\/\/[^\s<>"']+)/g, "<a href='$1' target='_blank'>$1</a>");
 main_html = ReplaceQuotes(main_html, "«([^»]+)»");
 main_html = ReplaceQuotes(main_html, '"([^"]+)"');
 
