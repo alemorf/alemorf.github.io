@@ -18775,6 +18775,47 @@ items:{
 },
 },
 },
+"Electronica_K-001_DON":{
+dir:1,
+items:{
+"english.txt":{
+name:"Electronica K-001 Don",
+params:"Year\x091988\x0ARAM\x0932–48 KB\x0AROM\x092–12 KB\x0ACPU\x09K580VM80A 2 MHz\x0AGraph\x09384×256×2\x0AGroup\x09Specialist",
+body:"The \x22Electronica K-001 Don\x22 is a variant of the \x22Specialist\x22 computer featuring\x0Amonochrome graphics, no parallel port, and a membrane keyboard. It was sold both\x0Aas a DIY kit for self-assembly and as a pre-assembled unit.\x0A\x0AThe computer's mainboard is fitted with 6 ROM sockets. From the factory, only a\x0Asingle 2 KB ROM chip is installed, containing \x22Loader version 1\x22—a minimal\x0Autility for loading and running programs from cassette tape. With this firmware,\x0Athe computer cannot run most software because it lacks the standard \x22Specialist\x22\x0AROM entry points. For full compatibility, two ROM chips must be installed and\x0Aflashed with \x22Loader version 2\x22 and \x22Monitor version 2.\x22\x0A\x0AThe machine comes with only 32 KB of RAM, whereas the standard for the\x0A\x22Specialist\x22 is 48 KB—meaning the most interesting software will fail to run.\x0ATo run the full software library, 8 additional K565RU3 memory chips must be\x0Ainstalled into the empty sockets on the PCB. RU3 chips require three supply\x0Avoltages: −5 V, +5 V, and +12 V. Alternatively, K565RU6 chips can be used, which\x0Arequire only a single +5 V supply. However, the RU6 has a different power\x0Apinout: pin 8 is +5 V (whereas on the RU3 it receives +12 V), while pins 1 and 9\x0Aare unused. Consequently, RU6 chips can only be installed into RU3 sockets after\x0Arewiring the power traces.\x0A\x0AThe computer was manufactured at the Rostov plant \x22Granit,\x22 which operated under\x0Athe USSR Ministry of the Electronics Industry.\x0A\x0APhotos, firmware, and user manual provided by Brett Hallen.\x0A\x0A* https://github.com/BrettHallen/Elektronika_K001_DON - Brett's DON Repository\x0A* https://youtu.be/PEJ6cLXKCgM - Part 1: Initial Look\x0A* https://youtu.be/MBkoUaQZSSI - Part 2: First Power On\x0A* https://youtu.be/eovsz4YsJxw - Part 3: Video Fault\x0A\x0A",},
+"photo":{
+dir:1,
+items:{
+"9.jpg":{},
+"7.jpg":{},
+"3.jpg":{},
+"6.jpg":{},
+"5.jpg":{},
+"2.jpg":{},
+"1.jpg":{},
+"4.jpg":{},
+"0.jpg":{},
+"8.jpg":{},
+},
+},
+"russian.txt":{
+name:"Электроника К-001 Дон",
+params:"Год\x091988\x0AОЗУ\x0932–48 КБ\x0AПЗУ\x092–12 КБ\x0AПроц\x09К580ВМ80А 2 МГц\x0AГрафика\x09384×256×2\x0AГруппа\x09Специалист",
+body:"«Электроника К-001 Дон» — это вариант компьютера «Специалист» с чёрно-белой\x0Aграфикой, без параллельного порта и с мембранной клавиатурой. Выпускался как\x0Aв виде конструктора для самостоятельной сборки, так и в собранном виде.\x0A\x0AНа печатной плате компьютера установлено 6 панелек для ПЗУ. С завода в панельки\x0Aустановлена всего одна микросхема ПЗУ на 2 килобайта, содержащая прошивку\x0A«Загрузчик 1-й версии» — минимальную программу для чтения и запуска файлов\x0Aс магнитофона. С этой прошивкой компьютер не сможет запустить большинство\x0Aпрограмм: в ней отсутствуют стандартные для «Специалиста» точки входа. Для\x0Aсовместимости нужно установить две микросхемы ПЗУ и прошить в них «Загрузчик\x0A2-й версии» и «Монитор 2-й версии».\x0A\x0AВ компьютере установлено всего 32 килобайта ОЗУ, а стандартом «Специалиста»\x0Aявляется 48 КБ, поэтому самые интересные программы не запустятся. Чтобы\x0Aзапускались все программы, нужно установить ещё 8 микросхем К565РУ3 в\x0Aсвободные панельки на печатной плате. РУ3 требуют три напряжения питания:\x0A−5, +5 и +12 В. Вместо них можно установить К565РУ6, которым требуется только\x0Aодно напряжение +5 В. При этом у РУ6 иное расположение выводов питания:\x0Aвывод 8 рассчитан на +5 В (у РУ3 на него приходит +12 В), а выводы 1 и 9\x0Aне используются. Поэтому в панельки от РУ3 микросхемы РУ6 устанавливают\x0Aтолько после перекоммутации линий питания.\x0A\x0AКомпьютер производился на Ростовском заводе «Гранит», входившем в структуру\x0AМинистерства электронной промышленности СССР.\x0A\x0AФото, прошивка и паспорт предоставлены Brett Hallen.\x0A\x0A* https://github.com/BrettHallen/Elektronika_K001_DON - Brett's DON Repository\x0A* https://youtu.be/PEJ6cLXKCgM - Part 1: Initial Look\x0A* https://youtu.be/MBkoUaQZSSI - Part 2: First Power On\x0A* https://youtu.be/eovsz4YsJxw - Part 3: Video Fault\x0A\x0A",},
+"firmware":{
+dir:1,
+items:{
+"Elektronika_K-001_DON_Loader_C000.BIN":{},
+"rom.txt":{},
+},
+},
+"doc":{
+dir:1,
+items:{
+"Elektronika_K-001_DON_Manual.pdf":{},
+},
+},
+},
+},
 "_Sega_Genesis_gamepads_to_PS2":{
 dir:1,
 items:{
@@ -20570,6 +20611,7 @@ links:{
 "BK-0011M":"BK0011M",
 "Bashkiria-2M":"Bashkiria-2M",
 "Delta S 52 chips":"Delta-S_52_chips",
+"Electronica K-001 Don":"Electronica_K-001_DON",
 "Electronica KR-03":"Electronica_KR-03",
 "Electronica KR-04":"Electronica_KR-04",
 "Electronica MK-90":"Electronica_MK_90",
@@ -20652,6 +20694,7 @@ links:{
 "Спектр-001":"Spectr-001",
 "Специалист":"Specialist",
 "Специалист Линёвской":"Specialist_Linevskoy",
+"Электроника К-001 Дон":"Electronica_K-001_DON",
 "Электроника КР-03":"Electronica_KR-03",
 "Электроника КР-04":"Electronica_KR-04",
 "Электроника МК-85":"Electronica_MK_85M",
