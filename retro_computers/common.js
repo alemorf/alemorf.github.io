@@ -99,7 +99,7 @@ function StartPage(title) {
     const socials = [
         {name: 'YouTube', url: 'https://www.youtube.com/@Alemorf'},
         {name: 'Rutube', url: 'https://rutube.ru/channel/23923803'},
-        {name: 'VKVideo', url: 'https://vkvideo.ru/@alemorfhobby'},
+        {name: 'VKVideo', url: 'https://vkvideo.ru/@club243790361'},
         {name: 'GitHub', url: 'https://github.com/alemorf'},
         {name: 'Email', onClick: ShowEmail},
     ];
